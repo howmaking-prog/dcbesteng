@@ -111,7 +111,10 @@
     if (window.CONTENT) {
       document.querySelectorAll("[data-c]").forEach((node) => {
         const value = readPath(window.CONTENT, node.dataset.c);
-        if (typeof value === "string") node.textContent = value;
+        if (typeof value !== "string") return;
+        node.textContent = value;
+        // 줄바꿈이 있는 문구는 화면에 그대로 보이게 한다.
+        if (value.includes("\n")) node.style.whiteSpace = "pre-line";
       });
     }
     document.querySelectorAll("[data-bind]").forEach((node) => {
@@ -328,7 +331,7 @@
 
   // 홈 화면에 저장한 앱이 온라인이면 최신 파일을 받고, 갱신되면 한 번 다시 연다.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=45").then((registration) => {
+    navigator.serviceWorker.register("sw.js?v=46").then((registration) => {
       registration.update();
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;

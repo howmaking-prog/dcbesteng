@@ -1,6 +1,13 @@
 // 공통 헤더, 푸터, 메뉴 동작을 페이지에 넣는다.
 (() => {
-  const site = window.SITE;
+  // Admin이 덮어쓰기 전 기본값을 남겨 둔다.
+  if (!window.SITE_DEFAULT && window.SITE) {
+    window.SITE_DEFAULT = JSON.parse(JSON.stringify(window.SITE));
+  }
+  if (!window.CONTENT_DEFAULT && window.CONTENT) {
+    window.CONTENT_DEFAULT = JSON.parse(JSON.stringify(window.CONTENT));
+  }
+
   const page = document.body.dataset.page || "home";
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -11,7 +18,10 @@
     "'": "&#39;"
   }[char]));
 
+  const siteOf = () => window.SITE;
+
   const header = () => {
+    const site = siteOf();
     const nav = site.menu.map((item) => {
       const active = page === item.key ? " is-active" : "";
       return `<a class="${active.trim()}" href="${item.href}">${item.label}</a>`;
@@ -28,8 +38,8 @@
       <header class="site-header" id="siteHeader">
         <div class="header-inner">
           <a class="brand" href="index.html">
-            <img src="${esc(site.logo)}" alt="" width="36" height="36" />
-            <span>${esc(site.name)}</span>
+            <img data-logo src="${esc(site.logo)}" alt="" width="36" height="36" />
+            <span data-bind="name">${esc(site.name)}</span>
           </a>
           <nav class="nav" aria-label="주요 메뉴">${nav}</nav>
           <a class="btn btn--ghost header-cta" data-form="test" href="${esc(site.formBase)}">입학 테스트</a>
@@ -40,7 +50,7 @@
         <div class="mega" id="megaMenu">
           <div class="mega-inner">
             <div class="mega-actions">
-              <a class="btn btn--primary" data-tel href="tel:${esc(site.phoneTel)}">전화 ${esc(site.phone)}</a>
+              <a class="btn btn--primary" data-tel href="tel:${esc(site.phoneTel)}">전화 <span data-bind="phone">${esc(site.phone)}</span></a>
               <a class="btn btn--ghost" data-form="test" href="${esc(site.formBase)}">입학테스트 신청</a>
             </div>
             <div class="mega-cols">${columns}</div>
@@ -51,6 +61,7 @@
   };
 
   const footer = () => {
+    const site = siteOf();
     const columns = site.menu.map((item) => `
       <div>
         <a class="footer-nav-title" href="${item.href}">${item.label}</a>
@@ -63,19 +74,24 @@
         <div class="container">
           <div class="footer-top">
             <div class="footer-brand">
-              <b>${esc(site.name)}</b>
+              <b data-bind="name">${esc(site.name)}</b>
               <p>대치동 영어 전문 · 초등부 · 중등부 · 고등부</p>
               <div class="footer-contact">
-                <span>${esc(site.address)}</span>
-                <a href="tel:${esc(site.phoneTel)}">${esc(site.phone)}</a>
-                <span>${esc(site.hours)}</span>
-                <span>대표 ${esc(site.owner)} · 학원등록번호 ${esc(site.registrationNo)} · 사업자등록번호 ${esc(site.bizNo)}</span>
+                <span data-bind="address">${esc(site.address)}</span>
+                <a data-tel data-bind="phone" href="tel:${esc(site.phoneTel)}">${esc(site.phone)}</a>
+                <span data-bind="hours">${esc(site.hours)}</span>
+                <span>대표 <span data-bind="owner">${esc(site.owner)}</span> · 학원등록번호 <span data-bind="registrationNo">${esc(site.registrationNo)}</span> · 사업자등록번호 <span data-bind="bizNo">${esc(site.bizNo)}</span></span>
               </div>
             </div>
             <nav class="footer-nav" aria-label="하단 메뉴">${columns}</nav>
           </div>
           <div class="footer-bottom">
-            <span>© <span id="year"></span> ${esc(site.name)}. All rights reserved.</span>
+            <div class="footer-bottom-row">
+              <span>© <span id="year"></span> <span data-bind="name">${esc(site.name)}</span>. All rights reserved.</span>
+              <button type="button" class="footer-admin" id="adminOpen" aria-label="관리자">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+              </button>
+            </div>
             <a href="privacy.html">개인정보처리방침</a>
           </div>
         </div>
@@ -88,39 +104,45 @@
     if (node) node.outerHTML = html;
   };
 
+  // Admin 저장 후 같은 페이지에 바로 반영한다.
+  const applySiteContent = () => {
+    const site = siteOf();
+    const readPath = (root, path) => path.split(".").reduce((acc, key) => (acc == null ? acc : acc[key]), root);
+    if (window.CONTENT) {
+      document.querySelectorAll("[data-c]").forEach((node) => {
+        const value = readPath(window.CONTENT, node.dataset.c);
+        if (typeof value === "string") node.textContent = value;
+      });
+    }
+    document.querySelectorAll("[data-bind]").forEach((node) => {
+      const value = site[node.dataset.bind];
+      if (value != null && value !== "") node.textContent = value;
+    });
+    document.querySelectorAll("[data-form]").forEach((node) => {
+      node.href = site.formLink(node.dataset.form || "test", node.dataset.formGrade || "");
+      node.target = "_blank";
+      node.rel = "noopener noreferrer";
+    });
+    document.querySelectorAll("[data-tel]").forEach((node) => {
+      node.href = `tel:${site.phoneTel}`;
+    });
+    document.querySelectorAll("[data-map]").forEach((node) => {
+      node.innerHTML = `<iframe src="${esc(site.mapEmbed)}" title="대치베스트어학원 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    });
+    document.querySelectorAll("[data-logo]").forEach((img) => {
+      if (site.logo) img.src = site.logo;
+    });
+  };
+
+  window.DcbestApply = applySiteContent;
+
   mount("site-header", header());
   mount("site-footer", footer());
 
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // 페이지 문구는 js/content.js 한곳에서 덮어쓴다.
-  const readPath = (root, path) => path.split(".").reduce((acc, key) => (acc == null ? acc : acc[key]), root);
-  if (window.CONTENT) {
-    document.querySelectorAll("[data-c]").forEach((node) => {
-      const value = readPath(window.CONTENT, node.dataset.c);
-      if (typeof value === "string") node.textContent = value;
-    });
-  }
-
-  document.querySelectorAll("[data-bind]").forEach((node) => {
-    const value = site[node.dataset.bind];
-    if (value) node.textContent = value;
-  });
-
-  document.querySelectorAll("[data-form]").forEach((node) => {
-    node.href = site.formLink(node.dataset.form || "test", node.dataset.formGrade || "");
-    node.target = "_blank";
-    node.rel = "noopener noreferrer";
-  });
-
-  document.querySelectorAll("[data-tel]").forEach((node) => {
-    node.href = `tel:${site.phoneTel}`;
-  });
-
-  document.querySelectorAll("[data-map]").forEach((node) => {
-    node.innerHTML = `<iframe src="${esc(site.mapEmbed)}" title="대치베스트어학원 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-  });
+  applySiteContent();
 
   const headerNode = document.getElementById("siteHeader");
   const toggle = document.getElementById("menuToggle");
@@ -306,7 +328,7 @@
 
   // 홈 화면에 저장한 앱이 온라인이면 최신 파일을 받고, 갱신되면 한 번 다시 연다.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=44").then((registration) => {
+    navigator.serviceWorker.register("sw.js?v=45").then((registration) => {
       registration.update();
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;

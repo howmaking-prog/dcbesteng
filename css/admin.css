@@ -1,0 +1,500 @@
+/* 관리자 화면. daechibest와 같은 흐름이되, 편집 창을 거의 풀스크린으로 연다. */
+
+.footer-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.footer-admin svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.footer-admin:hover {
+  color: #f0d9a8;
+}
+
+.admin-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 16, 28, 0.62);
+}
+
+.admin-lock[hidden] {
+  display: none;
+}
+
+.admin-lock-card {
+  width: min(360px, 100%);
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.admin-lock-card h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.admin-lock-card > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.admin-lock-card input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.admin-lock-error {
+  color: #c23030;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.admin-lock-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.admin-lock-cancel,
+.admin-lock-ok {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.admin-lock-cancel {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+}
+
+.admin-lock-ok {
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+}
+
+/* 이전 520px 옆 서랍 대신, 화면 대부분을 쓰는 큰 모달 */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(6, 16, 28, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s ease;
+}
+
+.admin-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.admin-panel {
+  width: min(1280px, calc(100vw - 24px));
+  height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(18px) scale(0.985);
+  transition: transform 0.25s ease;
+}
+
+.admin-overlay.open .admin-panel {
+  transform: none;
+}
+
+.admin-head {
+  padding: 22px 28px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.admin-head h2 {
+  font-size: 24px;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+}
+
+.admin-head p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.admin-icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.admin-body {
+  flex: 1;
+  overflow: auto;
+  padding: 22px 28px 36px;
+}
+
+.admin-fold {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 14px;
+  background: var(--sky-2);
+}
+
+.admin-fold summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.admin-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-fold summary::after {
+  content: "펼치기";
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-fold[open] summary::after {
+  content: "접기";
+}
+
+.admin-fold-body {
+  padding: 0 18px 18px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+
+.admin-tabs button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.admin-tabs button.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.admin-pane {
+  display: none;
+}
+
+.admin-pane.is-active {
+  display: block;
+}
+
+.admin-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-field--wide {
+  grid-column: 1 / -1;
+}
+
+.admin-field label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.admin-field .hint,
+.sync-note,
+.admin-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-fold-body input,
+.admin-fold-body textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+
+.admin-field textarea,
+.admin-fold-body textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.admin-logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-logo-row img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sync-status.is-off {
+  background: #eef2f6;
+  color: var(--muted);
+}
+
+.sync-status.is-on {
+  background: #e7f6ec;
+  color: #1f7a3f;
+}
+
+.token-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-sync-actions {
+  margin-top: 8px;
+}
+
+.admin-pass-change {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+
+.admin-mini-btn,
+.text-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-mini-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  width: fit-content;
+}
+
+.text-btn {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  padding: 0;
+}
+
+.admin-foot {
+  flex: 0 0 auto;
+  padding: 12px 28px 16px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-foot-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-save-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.admin-save-status[data-kind="error"] {
+  color: #9b2c2c;
+}
+
+.admin-save-status[data-kind="busy"] {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.save-btn,
+.reset-btn {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.save-btn {
+  flex: 1;
+  background: var(--navy);
+  color: #fff;
+}
+
+.reset-btn {
+  width: auto;
+  min-width: 120px;
+  padding: 0 12px;
+  background: #eef2f6;
+  color: var(--navy);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: 0.25s ease;
+  max-width: min(520px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 900px) {
+  .admin-overlay {
+    padding: 0;
+  }
+
+  .admin-panel {
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .admin-head,
+  .admin-body,
+  .admin-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .admin-fields {
+    grid-template-columns: 1fr;
+  }
+}

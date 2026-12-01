@@ -21,11 +21,11 @@
   <meta name="theme-color" content="#12284B" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=46" />
-  <link rel="stylesheet" href="css/base.css?v=46" />
-  <link rel="stylesheet" href="css/components.css?v=46" />
-  <link rel="stylesheet" href="css/home.css?v=46" />
-  <link rel="stylesheet" href="css/admin.css?v=46" />
+  <link rel="stylesheet" href="css/tokens.css?v=47" />
+  <link rel="stylesheet" href="css/base.css?v=47" />
+  <link rel="stylesheet" href="css/components.css?v=47" />
+  <link rel="stylesheet" href="css/home.css?v=47" />
+  <link rel="stylesheet" href="css/admin.css?v=47" />
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -76,7 +76,7 @@
       <div class="container">
         <div class="section-head section-head--row">
           <div>
-            <h2 class="section-title">초등부 · 중등부 · 고등부</h2>
+            <h2 class="section-title" data-c="home.programsTitle">초등부 · 중등부 · 고등부</h2>
             <p class="section-lead" data-c="home.programsLead">부서를 누르면 정규프로그램 · 내신(클리닉) 프로그램 · 시간표 · 관리시스템을 자세히 볼 수 있습니다.</p>
           </div>
           <a class="btn btn--ghost" data-form="test" href="https://forms.gle/56UrF6DMBsJvN71w8">입학테스트 신청</a>
@@ -107,17 +107,17 @@
     <section class="section section--navy" id="system">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Academy System</p>
+          <p class="eyebrow" data-c="home.systemEyebrow">Academy System</p>
           <h2 class="section-title" data-c="home.systemTitle">전 부서 공통, 학생마다 직접 만드는 학습 자료</h2>
           <p class="section-lead" data-c="home.systemLead">시중 교재가 아니라, 학생의 학교·단원·시험 범위에 맞춰 매번 새로 제작하는 자료로 수업합니다.</p>
         </div>
         <div class="grid grid--3">
-          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><div><h3>문장암기장</h3><p data-c="materials.sentence">교과서 본문·대화문을 영어 문장과 해석으로 정리한 학생용 암기 자료. 단원마다 제공.</p></div></article>
-          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><h3>빈칸 문장시험</h3><p data-c="materials.blank">문장별로 단어의 70%를 빈칸으로 뚫은 시험지. 비율을 조절해 난이도를 단계적으로 올립니다.</p></div></article>
-          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><h3>지문 종합 분석 자료</h3><p data-c="materials.analysis">지문 하나를 8개 항목(주제·구조·어법·어휘·변형 포인트 등)으로 쪼개 정리한 수업용 문서.</p></div></article>
-          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div><h3>모의고사 단어장</h3><p data-c="materials.vocab">학력평가·수능 문제지에서 지문별 핵심 단어를 뽑아 동의어·지문 속 쓰임까지 정리한 단어장.</p></div></article>
-          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg></span><div><h3>누적 성적표</h3><p data-c="materials.report">회차별 점수 추이, 유형별 누적 분석, 담임 코멘트가 담긴 학생별 PDF 성적표.</p></div></article>
-          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.56"/><path d="M21 3v6h-6"/></svg></span><div><h3>오답 재시험지</h3><p data-c="materials.retry">채점 결과에서 틀린 문장만 추려 학생별로 다시 만든 시험지. 통과할 때까지 반복합니다.</p></div></article>
+          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><div><h3 data-c="materials.sentenceTitle">문장암기장</h3><p data-c="materials.sentence">교과서 본문·대화문을 영어 문장과 해석으로 정리한 학생용 암기 자료. 단원마다 제공.</p></div></article>
+          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><h3 data-c="materials.blankTitle">빈칸 문장시험</h3><p data-c="materials.blank">문장별로 단어의 70%를 빈칸으로 뚫은 시험지. 비율을 조절해 난이도를 단계적으로 올립니다.</p></div></article>
+          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><h3 data-c="materials.analysisTitle">지문 종합 분석 자료</h3><p data-c="materials.analysis">지문 하나를 8개 항목(주제·구조·어법·어휘·변형 포인트 등)으로 쪼개 정리한 수업용 문서.</p></div></article>
+          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div><h3 data-c="materials.vocabTitle">모의고사 단어장</h3><p data-c="materials.vocab">학력평가·수능 문제지에서 지문별 핵심 단어를 뽑아 동의어·지문 속 쓰임까지 정리한 단어장.</p></div></article>
+          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg></span><div><h3 data-c="materials.reportTitle">누적 성적표</h3><p data-c="materials.report">회차별 점수 추이, 유형별 누적 분석, 담임 코멘트가 담긴 학생별 PDF 성적표.</p></div></article>
+          <article class="sys-card"><span class="icon-box" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.56"/><path d="M21 3v6h-6"/></svg></span><div><h3 data-c="materials.retryTitle">오답 재시험지</h3><p data-c="materials.retry">채점 결과에서 틀린 문장만 추려 학생별로 다시 만든 시험지. 통과할 때까지 반복합니다.</p></div></article>
         </div>
       </div>
     </section>
@@ -125,7 +125,7 @@
     <section class="section" id="notices">
       <div class="container">
         <div class="section-head section-head--row notice-head">
-          <h2 class="section-title">공지사항</h2>
+          <h2 class="section-title" data-c="home.noticesTitle">공지사항</h2>
           <a class="notice-more" href="information.html#notices">공지사항 더보기 <span aria-hidden="true">→</span></a>
         </div>
         <ul class="notice-board">
@@ -165,15 +165,15 @@
       <div class="container">
         <div class="section-head section-head--row">
           <div>
-            <p class="eyebrow">Admission Info</p>
-            <h2 class="section-title">입시정보</h2>
+            <p class="eyebrow" data-c="home.infoEyebrow">Admission Info</p>
+            <h2 class="section-title" data-c="home.infoTitle">입시정보</h2>
             <p class="section-lead" data-c="home.infoLead">교육·입시 소식, 설명회 일정, 자주 묻는 질문을 한곳에 모았습니다.</p>
           </div>
           <a class="btn btn--ghost" href="information.html">입시정보 전체 보기</a>
         </div>
         <div class="home-info">
           <div>
-            <h3 class="section-title" style="font-size:22px;margin-bottom:16px">교육정보</h3>
+            <h3 class="section-title" style="font-size:22px;margin-bottom:16px" data-c="home.infoEduTitle">교육정보</h3>
             <ul class="topic-list">
               <li><span class="tag">수능</span><span>수능 영어 출제 경향</span></li>
               <li><span class="tag">내신</span><span>대치동 인근 고등학교 영어 내신 유형</span></li>
@@ -183,7 +183,7 @@
             <p class="note" data-c="notices.news">개별 글의 제목과 게시일은 원고가 확정되면 연결합니다. 아직 게시된 글은 없습니다.</p>
           </div>
           <div class="card">
-            <h3>설명회 소식</h3>
+            <h3 data-c="home.infoEventTitle">설명회 소식</h3>
             <p data-c="notices.event">현재 접수 중인 설명회 일정이 없습니다. 일정이 정해지면 일시, 장소, 대상을 이 자리에 안내합니다.</p>
             <a class="btn btn--ghost" data-form="consult" href="https://forms.gle/56UrF6DMBsJvN71w8">상담 신청</a>
           </div>
@@ -216,9 +216,9 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/content.js?v=46"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/site.js?v=46"></script>
-  <script src="js/admin.js?v=46"></script>
+  <script src="js/content.js?v=47"></script>
+  <script src="js/config.js?v=47"></script>
+  <script src="js/site.js?v=47"></script>
+  <script src="js/admin.js?v=47"></script>
 </body>
 </html>

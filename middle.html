@@ -17,11 +17,11 @@
   <meta name="apple-mobile-web-app-title" content="대치베스트어학원" />
   <meta name="theme-color" content="#12284B" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=46" />
-  <link rel="stylesheet" href="css/base.css?v=46" />
-  <link rel="stylesheet" href="css/components.css?v=46" />
-  <link rel="stylesheet" href="css/home.css?v=46" />
-  <link rel="stylesheet" href="css/admin.css?v=46" />
+  <link rel="stylesheet" href="css/tokens.css?v=47" />
+  <link rel="stylesheet" href="css/base.css?v=47" />
+  <link rel="stylesheet" href="css/components.css?v=47" />
+  <link rel="stylesheet" href="css/home.css?v=47" />
+  <link rel="stylesheet" href="css/admin.css?v=47" />
 </head>
 <body data-page="middle">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -30,22 +30,22 @@
     <section class="page-hero page-hero--photo page-hero--middle">
       <div class="container">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>중등부</span></nav>
-        <h1>중등부</h1>
+        <h1 data-c="middle.pageTitle">중등부</h1>
         <p class="lead" data-c="middle.lead">학교마다 교과서·부교재·출제 유형이 다릅니다. 학교별로 본문 암기장, 문장시험, 문법 개념자료를 따로 만들어 수업합니다.</p>
       </div>
     </section>
     <nav class="page-tabs" aria-label="중등부 하위 메뉴"><div class="container"><ul>
-      <li><a href="middle.html#regular">정규프로그램</a></li>
-      <li><a href="middle.html#exam">내신프로그램</a></li>
-      <li><a href="middle.html#timetable">시간표</a></li>
-      <li><a href="middle.html#care">관리시스템</a></li>
+      <li><a href="middle.html#regular" data-menu-sub="middle.0">정규프로그램</a></li>
+      <li><a href="middle.html#exam" data-menu-sub="middle.1">내신프로그램</a></li>
+      <li><a href="middle.html#timetable" data-menu-sub="middle.2">시간표</a></li>
+      <li><a href="middle.html#care" data-menu-sub="middle.3">관리시스템</a></li>
     </ul></div></nav>
 
     <section class="section" id="regular">
       <div class="container dept">
         <div>
-          <p class="eyebrow">Regular Program</p>
-          <h2 class="section-title">정규프로그램</h2>
+          <p class="eyebrow" data-c="middle.regularEyebrow">Regular Program</p>
+          <h2 class="section-title" data-c="middle.regularTitle">정규프로그램</h2>
           <p class="lead" style="margin-top:14px" data-c="middle.regular">문법 개념을 완성하고, 독해·어휘·영작을 함께 쌓습니다. 5형식·가주어·관계사·수동태·분사구문 등 내신 단골 문법은 판별표와 "1초 판단 기준"으로 정리해 시험장에서 바로 쓸 수 있게 합니다.</p>
           <ul class="check-list" style="margin-top:16px;display:grid;gap:8px">
             <li>대상: 중1 ~ 중3</li>
@@ -66,8 +66,8 @@
     <section class="section section--soft" id="exam">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">School Exam Program</p>
-          <h2 class="section-title">내신프로그램</h2>
+          <p class="eyebrow" data-c="middle.examEyebrow">School Exam Program</p>
+          <h2 class="section-title" data-c="middle.examTitle">내신프로그램</h2>
           <p class="section-lead" data-c="middle.exam">시험 4주 전부터 학교별 내신 체제로 전환합니다. 같은 학년이라도 학교가 다르면 자료가 다릅니다.</p>
         </div>
         <div class="grid grid--4" style="margin-bottom:16px">
@@ -86,8 +86,8 @@
 
     <section class="section" id="timetable">
       <div class="container">
-        <p class="eyebrow">Timetable</p>
-        <h2 class="section-title">시간표</h2>
+        <p class="eyebrow" data-c="middle.timetableEyebrow">Timetable</p>
+        <h2 class="section-title" data-c="middle.timetableTitle">시간표</h2>
         <p class="section-lead" data-c="notices.timetableMiddle">학기 중 정규 시간표와 내신 기간 보충 일정은 반이 확정되면 올립니다. 현재 게시된 시간표는 없습니다.</p>
         <p class="note" data-c="notices.timetableNote">정원 마감 시 대기 접수를 받습니다. 시간표는 학기마다 조정될 수 있습니다.</p>
       </div>
@@ -96,8 +96,8 @@
     <section class="section section--soft" id="care">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Care System</p>
-          <h2 class="section-title">관리시스템</h2>
+          <p class="eyebrow" data-c="middle.careEyebrow">Care System</p>
+          <h2 class="section-title" data-c="middle.careTitle">관리시스템</h2>
           <p class="section-lead" data-c="middle.care">외운 문장이 시험에서 나오도록, 채점 → 재시험 → 공유까지 한 묶음으로 관리합니다.</p>
         </div>
         <div class="grid grid--4">
@@ -110,9 +110,9 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/content.js?v=46"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/site.js?v=46"></script>
-  <script src="js/admin.js?v=46"></script>
+  <script src="js/content.js?v=47"></script>
+  <script src="js/config.js?v=47"></script>
+  <script src="js/site.js?v=47"></script>
+  <script src="js/admin.js?v=47"></script>
 </body>
 </html>

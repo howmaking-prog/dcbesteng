@@ -17,11 +17,11 @@
   <meta name="apple-mobile-web-app-title" content="대치베스트어학원" />
   <meta name="theme-color" content="#12284B" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=46" />
-  <link rel="stylesheet" href="css/base.css?v=46" />
-  <link rel="stylesheet" href="css/components.css?v=46" />
-  <link rel="stylesheet" href="css/home.css?v=46" />
-  <link rel="stylesheet" href="css/admin.css?v=46" />
+  <link rel="stylesheet" href="css/tokens.css?v=47" />
+  <link rel="stylesheet" href="css/base.css?v=47" />
+  <link rel="stylesheet" href="css/components.css?v=47" />
+  <link rel="stylesheet" href="css/home.css?v=47" />
+  <link rel="stylesheet" href="css/admin.css?v=47" />
 </head>
 <body data-page="information">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -30,21 +30,21 @@
     <section class="page-hero page-hero--photo page-hero--information">
       <div class="container">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>입시정보</span></nav>
-        <h1>입시정보</h1>
+        <h1 data-c="information.pageTitle">입시정보</h1>
         <p class="lead" data-c="home.infoLead">교육·입시 소식, 설명회 일정, 자주 묻는 질문을 한곳에 모았습니다.</p>
       </div>
     </section>
     <nav class="page-tabs" aria-label="입시정보 하위 메뉴"><div class="container"><ul>
-      <li><a href="information.html#edu">교육정보</a></li>
-      <li><a href="information.html#events">설명회 소식</a></li>
-      <li><a href="information.html#notices">공지사항</a></li>
-      <li><a href="information.html#faq">FAQ</a></li>
+      <li><a href="information.html#edu" data-menu-sub="information.0">교육정보</a></li>
+      <li><a href="information.html#events" data-menu-sub="information.1">설명회 소식</a></li>
+      <li><a href="information.html#notices" data-menu-sub="information.2">공지사항</a></li>
+      <li><a href="information.html#faq" data-menu-sub="information.3">FAQ</a></li>
     </ul></div></nav>
 
     <section class="section" id="edu">
       <div class="container">
-        <p class="eyebrow">Education News</p>
-        <h2 class="section-title">교육정보</h2>
+        <p class="eyebrow" data-c="information.eduEyebrow">Education News</p>
+        <h2 class="section-title" data-c="information.eduTitle">교육정보</h2>
         <p class="section-lead" data-c="notices.eduLead">학부모님이 알아 두시면 좋은 수능·내신·학습법·입시 정보를 정리할 자리입니다.</p>
         <ul class="topic-list" style="margin-top:20px">
           <li><span class="tag">수능</span><span>수능 영어 출제 경향</span></li>
@@ -58,8 +58,8 @@
 
     <section class="section section--soft" id="events">
       <div class="container">
-        <p class="eyebrow">Briefing Sessions</p>
-        <h2 class="section-title">설명회 소식</h2>
+        <p class="eyebrow" data-c="information.eventEyebrow">Briefing Sessions</p>
+        <h2 class="section-title" data-c="information.eventTitle">설명회 소식</h2>
         <p class="section-lead" data-c="notices.eventLead">학기·방학마다 학부모 설명회를 엽니다. 일시와 장소가 정해진 일정만 접수 중으로 표시합니다.</p>
         <div class="empty-panel" style="margin-top:20px">
           <strong data-c="notices.eventPageTitle">현재 접수 중인 설명회가 없습니다.</strong>
@@ -71,7 +71,7 @@
 
     <section class="section" id="notices">
       <div class="container">
-        <h2 class="section-title">공지사항</h2>
+        <h2 class="section-title" data-c="information.noticesTitle">공지사항</h2>
         <p class="section-lead" data-c="notices.boardLead">확정된 공지만 게시합니다. 분류와 검색으로 원하는 글을 찾을 수 있습니다.</p>
         <div class="board" data-board>
           <div class="board-tools">
@@ -111,8 +111,8 @@
 
     <section class="section section--soft" id="faq">
       <div class="container">
-        <p class="eyebrow">FAQ</p>
-        <h2 class="section-title">자주 묻는 질문</h2>
+        <p class="eyebrow" data-c="information.faqEyebrow">FAQ</p>
+        <h2 class="section-title" data-c="information.faqTitle">자주 묻는 질문</h2>
         <div class="grid grid--2" style="margin-top:20px">
           <details class="card" open><summary><h3 data-c="faq.q1">입학테스트는 어떻게 진행되나요?</h3></summary><p data-c="faq.a1">온라인 신청 후 방문 테스트, 결과 상담, 반 배정 순서입니다. 학년별 영역은 입학테스트 페이지에 있습니다. 소요 시간(분)은 확정 후 안내합니다.</p></details>
           <details class="card"><summary><h3 data-c="faq.q2">수강료는 얼마인가요?</h3></summary><p data-c="faq.a2">학년·프로그램별로 다르며 상담 시 안내드립니다. 이 페이지에는 확정 금액을 올리지 않습니다.</p></details>
@@ -125,9 +125,9 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/content.js?v=46"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/site.js?v=46"></script>
-  <script src="js/admin.js?v=46"></script>
+  <script src="js/content.js?v=47"></script>
+  <script src="js/config.js?v=47"></script>
+  <script src="js/site.js?v=47"></script>
+  <script src="js/admin.js?v=47"></script>
 </body>
 </html>

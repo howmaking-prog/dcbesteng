@@ -24,13 +24,13 @@
     const site = siteOf();
     const nav = site.menu.map((item) => {
       const active = page === item.key ? " is-active" : "";
-      return `<a class="${active.trim()}" href="${item.href}">${item.label}</a>`;
+      return `<a class="${active.trim()}" href="${item.href}" data-menu-key="${item.key}">${item.label}</a>`;
     }).join("");
 
     const columns = site.menu.map((item) => `
       <div class="mega-col">
-        <a class="mega-title" href="${item.href}">${item.label}</a>
-        ${item.items.map(([label, href]) => `<a href="${href}">${label}</a>`).join("")}
+        <a class="mega-title" href="${item.href}" data-menu-key="${item.key}">${item.label}</a>
+        ${item.items.map(([label, href], index) => `<a href="${href}" data-menu-sub="${item.key}.${index}">${label}</a>`).join("")}
       </div>
     `).join("");
 
@@ -64,8 +64,8 @@
     const site = siteOf();
     const columns = site.menu.map((item) => `
       <div>
-        <a class="footer-nav-title" href="${item.href}">${item.label}</a>
-        ${item.items.map(([label, href]) => `<a href="${href}">${label}</a>`).join("")}
+        <a class="footer-nav-title" href="${item.href}" data-menu-key="${item.key}">${item.label}</a>
+        ${item.items.map(([label, href], index) => `<a href="${href}" data-menu-sub="${item.key}.${index}">${label}</a>`).join("")}
       </div>
     `).join("");
 
@@ -120,6 +120,19 @@
     document.querySelectorAll("[data-bind]").forEach((node) => {
       const value = site[node.dataset.bind];
       if (value != null && value !== "") node.textContent = value;
+    });
+    // 메뉴 이름은 헤더·푸터·페이지 탭에 같이 맞춘다.
+    (site.menu || []).forEach((item) => {
+      document.querySelectorAll(`[data-menu-key="${item.key}"]`).forEach((node) => {
+        node.textContent = item.label;
+      });
+      (item.items || []).forEach((entry, index) => {
+        const label = entry && entry[0];
+        if (!label) return;
+        document.querySelectorAll(`[data-menu-sub="${item.key}.${index}"]`).forEach((node) => {
+          node.textContent = label;
+        });
+      });
     });
     document.querySelectorAll("[data-form]").forEach((node) => {
       node.href = site.formLink(node.dataset.form || "test", node.dataset.formGrade || "");
@@ -331,7 +344,7 @@
 
   // 홈 화면에 저장한 앱이 온라인이면 최신 파일을 받고, 갱신되면 한 번 다시 연다.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=46").then((registration) => {
+    navigator.serviceWorker.register("sw.js?v=47").then((registration) => {
       registration.update();
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;

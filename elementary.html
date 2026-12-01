@@ -17,11 +17,11 @@
   <meta name="apple-mobile-web-app-title" content="대치베스트어학원" />
   <meta name="theme-color" content="#12284B" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=46" />
-  <link rel="stylesheet" href="css/base.css?v=46" />
-  <link rel="stylesheet" href="css/components.css?v=46" />
-  <link rel="stylesheet" href="css/home.css?v=46" />
-  <link rel="stylesheet" href="css/admin.css?v=46" />
+  <link rel="stylesheet" href="css/tokens.css?v=47" />
+  <link rel="stylesheet" href="css/base.css?v=47" />
+  <link rel="stylesheet" href="css/components.css?v=47" />
+  <link rel="stylesheet" href="css/home.css?v=47" />
+  <link rel="stylesheet" href="css/admin.css?v=47" />
 </head>
 <body data-page="elementary">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -30,22 +30,22 @@
     <section class="page-hero page-hero--photo page-hero--elementary">
       <div class="container">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>초등부</span></nav>
-        <h1>초등부</h1>
+        <h1 data-c="elementary.pageTitle">초등부</h1>
         <p class="lead" data-c="programs.elementary">영어를 "외우는 과목"이 되기 전에, 읽고 쓰는 힘을 먼저 만듭니다. 중등 내신으로 자연스럽게 이어지는 기초 과정입니다.</p>
       </div>
     </section>
     <nav class="page-tabs" aria-label="초등부 하위 메뉴"><div class="container"><ul>
-      <li><a href="elementary.html#regular">정규프로그램</a></li>
-      <li><a href="elementary.html#clinic">클리닉 프로그램</a></li>
-      <li><a href="elementary.html#timetable">시간표</a></li>
-      <li><a href="elementary.html#care">관리시스템</a></li>
+      <li><a href="elementary.html#regular" data-menu-sub="elementary.0">정규프로그램</a></li>
+      <li><a href="elementary.html#clinic" data-menu-sub="elementary.1">클리닉 프로그램</a></li>
+      <li><a href="elementary.html#timetable" data-menu-sub="elementary.2">시간표</a></li>
+      <li><a href="elementary.html#care" data-menu-sub="elementary.3">관리시스템</a></li>
     </ul></div></nav>
 
     <section class="section" id="regular">
       <div class="container dept">
         <div>
-          <p class="eyebrow">Regular Program</p>
-          <h2 class="section-title">정규프로그램</h2>
+          <p class="eyebrow" data-c="elementary.regularEyebrow">Regular Program</p>
+          <h2 class="section-title" data-c="elementary.regularTitle">정규프로그램</h2>
           <p class="lead" style="margin-top:14px" data-c="elementary.regular">리딩·어휘·기초 문법·영작을 균형 있게 다룹니다. 입학테스트 결과로 레벨을 나누고, 레벨마다 다른 교재와 암기 분량을 씁니다.</p>
           <ul class="check-list" style="margin-top:16px;display:grid;gap:8px">
             <li>대상: 초등 저학년부터 초6. 정확한 시작 학년은 상담 시 안내합니다.</li>
@@ -67,8 +67,8 @@
       <div class="container">
         <div class="section-head section-head--row">
           <div>
-            <p class="eyebrow">Clinic Program</p>
-            <h2 class="section-title">클리닉 프로그램</h2>
+            <p class="eyebrow" data-c="elementary.clinicEyebrow">Clinic Program</p>
+            <h2 class="section-title" data-c="elementary.clinicTitle">클리닉 프로그램</h2>
             <p class="section-lead" data-c="elementary.clinic">정규 수업을 들으면서 특히 약한 영역만 따로 보강하는 소그룹·1:1 과정입니다. 담임이 테스트 결과를 보고 권유하거나, 학부모님이 신청하실 수 있습니다.</p>
           </div>
           <a class="btn btn--ghost" data-form="consult" href="https://forms.gle/56UrF6DMBsJvN71w8">클리닉 상담 신청</a>
@@ -84,8 +84,8 @@
     <section class="section" id="timetable">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Timetable</p>
-          <h2 class="section-title">시간표</h2>
+          <p class="eyebrow" data-c="elementary.timetableEyebrow">Timetable</p>
+          <h2 class="section-title" data-c="elementary.timetableTitle">시간표</h2>
           <p class="section-lead" data-c="notices.timetableElementary">학기 중 정규 시간표입니다. 반 이름, 요일, 시간, 담임은 확정본이 나오면 표로 올립니다. 현재 게시된 시간표는 없습니다.</p>
         </div>
         <p class="note" data-c="notices.timetableNoteElementary">정원 마감 시 대기 접수를 받습니다. 시간표는 학기마다 조정될 수 있습니다. 방학 특강 시간표는 설명회 소식에서 안내합니다.</p>
@@ -95,8 +95,8 @@
     <section class="section section--soft" id="care">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Care System</p>
-          <h2 class="section-title">관리시스템</h2>
+          <p class="eyebrow" data-c="elementary.careEyebrow">Care System</p>
+          <h2 class="section-title" data-c="elementary.careTitle">관리시스템</h2>
           <p class="section-lead" data-c="elementary.care">초등부는 "습관"을 관리합니다. 매주 같은 흐름으로 확인하고, 결과를 학부모님께 보내 드립니다.</p>
         </div>
         <div class="grid grid--4">
@@ -109,9 +109,9 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/content.js?v=46"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/site.js?v=46"></script>
-  <script src="js/admin.js?v=46"></script>
+  <script src="js/content.js?v=47"></script>
+  <script src="js/config.js?v=47"></script>
+  <script src="js/site.js?v=47"></script>
+  <script src="js/admin.js?v=47"></script>
 </body>
 </html>

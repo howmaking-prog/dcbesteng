@@ -17,11 +17,11 @@
   <meta name="apple-mobile-web-app-title" content="대치베스트어학원" />
   <meta name="theme-color" content="#12284B" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=46" />
-  <link rel="stylesheet" href="css/base.css?v=46" />
-  <link rel="stylesheet" href="css/components.css?v=46" />
-  <link rel="stylesheet" href="css/home.css?v=46" />
-  <link rel="stylesheet" href="css/admin.css?v=46" />
+  <link rel="stylesheet" href="css/tokens.css?v=47" />
+  <link rel="stylesheet" href="css/base.css?v=47" />
+  <link rel="stylesheet" href="css/components.css?v=47" />
+  <link rel="stylesheet" href="css/home.css?v=47" />
+  <link rel="stylesheet" href="css/admin.css?v=47" />
 </head>
 <body data-page="high">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -30,22 +30,22 @@
     <section class="page-hero page-hero--photo page-hero--high">
       <div class="container">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>고등부</span></nav>
-        <h1>고등부</h1>
+        <h1 data-c="high.pageTitle">고등부</h1>
         <p class="lead" data-c="high.lead">내신과 수능을 따로 가지 않습니다. 지문 종합 분석으로 내신 서술형을 잡고, 모의고사 단어장과 누적 성적표로 수능 등급을 끌어올립니다.</p>
       </div>
     </section>
     <nav class="page-tabs" aria-label="고등부 하위 메뉴"><div class="container"><ul>
-      <li><a href="high.html#regular">정규프로그램</a></li>
-      <li><a href="high.html#exam">내신프로그램</a></li>
-      <li><a href="high.html#timetable">시간표</a></li>
-      <li><a href="high.html#care">관리시스템</a></li>
+      <li><a href="high.html#regular" data-menu-sub="high.0">정규프로그램</a></li>
+      <li><a href="high.html#exam" data-menu-sub="high.1">내신프로그램</a></li>
+      <li><a href="high.html#timetable" data-menu-sub="high.2">시간표</a></li>
+      <li><a href="high.html#care" data-menu-sub="high.3">관리시스템</a></li>
     </ul></div></nav>
 
     <section class="section" id="regular">
       <div class="container dept">
         <div>
-          <p class="eyebrow">Regular Program</p>
-          <h2 class="section-title">정규프로그램</h2>
+          <p class="eyebrow" data-c="high.regularEyebrow">Regular Program</p>
+          <h2 class="section-title" data-c="high.regularTitle">정규프로그램</h2>
           <p class="lead" style="margin-top:14px" data-c="high.regular">수능·학력평가 유형별 접근법과 구문 독해를 축으로, 지문별 핵심 단어장과 격주 모의고사로 실전 감각을 유지합니다. 모의고사마다 개인 누적 성적표를 드립니다.</p>
           <ul class="check-list" style="margin-top:16px;display:grid;gap:8px">
             <li>대상: 고1 ~ 고3 · N수</li>
@@ -66,8 +66,8 @@
     <section class="section section--soft" id="exam">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">School Exam Program</p>
-          <h2 class="section-title">내신프로그램</h2>
+          <p class="eyebrow" data-c="high.examEyebrow">School Exam Program</p>
+          <h2 class="section-title" data-c="high.examTitle">내신프로그램</h2>
           <p class="section-lead" data-c="high.exam">시험 4주 전부터 학교별 내신 집중 체제로 전환합니다. 교과서·부교재·모의고사 지문을 8개 항목으로 종합 분석한 자료로 서술형과 어법 변형문제에 대비합니다.</p>
         </div>
         <div class="grid grid--2">
@@ -98,8 +98,8 @@
 
     <section class="section" id="timetable">
       <div class="container">
-        <p class="eyebrow">Timetable</p>
-        <h2 class="section-title">시간표</h2>
+        <p class="eyebrow" data-c="high.timetableEyebrow">Timetable</p>
+        <h2 class="section-title" data-c="high.timetableTitle">시간표</h2>
         <p class="section-lead" data-c="notices.timetableHigh">학기 중 정규 시간표와 모의고사 실시일은 확정되면 표로 올립니다. 현재 게시된 시간표는 없습니다.</p>
         <p class="note" data-c="notices.timetableNote">정원 마감 시 대기 접수를 받습니다. 시간표는 학기마다 조정될 수 있습니다.</p>
       </div>
@@ -108,8 +108,8 @@
     <section class="section section--soft" id="care">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Care System</p>
-          <h2 class="section-title">관리시스템 — 누적 성적표</h2>
+          <p class="eyebrow" data-c="high.careEyebrow">Care System</p>
+          <h2 class="section-title" data-c="high.careTitle">관리시스템 — 누적 성적표</h2>
           <p class="section-lead" data-c="high.care">모의고사마다 학생 한 명당 PDF 성적표를 만들어 보내 드립니다. 점수가 아니라 "어느 유형에서 왜 틀렸는지"가 쌓입니다.</p>
         </div>
         <div class="grid grid--4">
@@ -122,9 +122,9 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/content.js?v=46"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/site.js?v=46"></script>
-  <script src="js/admin.js?v=46"></script>
+  <script src="js/content.js?v=47"></script>
+  <script src="js/config.js?v=47"></script>
+  <script src="js/site.js?v=47"></script>
+  <script src="js/admin.js?v=47"></script>
 </body>
 </html>

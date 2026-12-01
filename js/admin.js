@@ -30,18 +30,31 @@
           fields: [
             { path: "home.hero.title", label: "히어로 제목", type: "textarea", wide: true },
             { path: "home.hero.lead", label: "히어로 안내", type: "textarea", wide: true },
+            { path: "home.programsTitle", label: "부서 소개 제목", type: "text", wide: true },
             { path: "home.programsLead", label: "부서 소개 안내", type: "textarea", wide: true },
             { path: "programs.elementary", label: "초등부 카드 설명", type: "textarea", wide: true },
             { path: "programs.middle", label: "중등부 카드 설명", type: "textarea", wide: true },
             { path: "programs.high", label: "고등부 카드 설명", type: "textarea", wide: true },
+            { path: "home.systemEyebrow", label: "학습 자료 영문 라벨", type: "text" },
             { path: "home.systemTitle", label: "학습 자료 제목", type: "text", wide: true },
             { path: "home.systemLead", label: "학습 자료 안내", type: "textarea", wide: true },
+            { path: "materials.sentenceTitle", label: "문장암기장 제목", type: "text" },
             { path: "materials.sentence", label: "문장암기장 설명", type: "textarea", wide: true },
+            { path: "materials.blankTitle", label: "빈칸 문장시험 제목", type: "text" },
             { path: "materials.blank", label: "빈칸 문장시험 설명", type: "textarea", wide: true },
+            { path: "materials.analysisTitle", label: "지문 종합 분석 제목", type: "text" },
             { path: "materials.analysis", label: "지문 종합 분석 설명", type: "textarea", wide: true },
+            { path: "materials.vocabTitle", label: "모의고사 단어장 제목", type: "text" },
             { path: "materials.vocab", label: "모의고사 단어장 설명", type: "textarea", wide: true },
+            { path: "materials.reportTitle", label: "누적 성적표 제목", type: "text" },
             { path: "materials.report", label: "누적 성적표 설명", type: "textarea", wide: true },
+            { path: "materials.retryTitle", label: "오답 재시험지 제목", type: "text" },
             { path: "materials.retry", label: "오답 재시험지 설명", type: "textarea", wide: true },
+            { path: "home.noticesTitle", label: "홈 공지사항 제목", type: "text", wide: true },
+            { path: "home.infoEyebrow", label: "입시정보 영문 라벨", type: "text" },
+            { path: "home.infoTitle", label: "입시정보 제목", type: "text", wide: true },
+            { path: "home.infoEduTitle", label: "홈 교육정보 제목", type: "text" },
+            { path: "home.infoEventTitle", label: "홈 설명회 제목", type: "text" },
             { path: "home.infoLead", label: "입시정보 안내", type: "textarea", wide: true },
             { path: "notices.news", label: "홈 교육정보 안내", type: "textarea", wide: true },
             { path: "notices.event", label: "홈 설명회 안내", type: "textarea", wide: true },
@@ -59,8 +72,12 @@
           id: "greeting",
           label: "인사말",
           fields: [
+            { path: "about.pageTitle", label: "페이지 제목", type: "text", wide: true },
             { path: "home.aboutLead", label: "페이지 안내", type: "textarea", wide: true },
+            { path: "about.greetingEyebrow", label: "인사말 영문 라벨", type: "text" },
             { path: "about.greetingTitle", label: "인사말 제목", type: "text", wide: true },
+            { path: "about.philosophyHead", label: "교육 철학 제목", type: "text", wide: true },
+            { path: "about.staffHead", label: "강사진 제목", type: "text", wide: true },
             { path: "about.greetingIntro", label: "인사 인사말", type: "textarea", wide: true },
             { path: "about.greetingP1", label: "본문 1", type: "textarea", wide: true },
             { path: "about.greetingP2", label: "본문 2", type: "textarea", wide: true },
@@ -80,6 +97,8 @@
           id: "system",
           label: "학원시스템",
           fields: [
+            { path: "about.systemEyebrow", label: "학원시스템 영문 라벨", type: "text" },
+            { path: "about.systemTitle", label: "학원시스템 제목", type: "text", wide: true },
             { path: "about.systemLead", label: "학원시스템 짧은 안내", type: "textarea", wide: true },
             { path: "about.systemBody", label: "학원시스템 본문", type: "textarea", wide: true }
           ]
@@ -88,19 +107,65 @@
           id: "roadmap",
           label: "입시로드맵",
           fields: [
+            { path: "roadmap.eyebrow", label: "로드맵 영문 라벨", type: "text" },
+            { path: "roadmap.title", label: "로드맵 큰 제목", type: "text", wide: true },
             { path: "about.roadmapLead", label: "로드맵 안내", type: "textarea", wide: true },
-            { path: "roadmap.step1", label: "초등 저학년", type: "textarea", wide: true },
-            { path: "roadmap.step2", label: "초등 고학년", type: "textarea", wide: true },
-            { path: "roadmap.step3", label: "중등", type: "textarea", wide: true },
-            { path: "roadmap.step4", label: "고1 ~ 고2", type: "textarea", wide: true },
-            { path: "roadmap.step5", label: "고3", type: "textarea", wide: true }
+            { path: "roadmap.label1", label: "1단계 라벨", type: "text" },
+            { path: "roadmap.title1", label: "1단계 제목", type: "text", wide: true },
+            { path: "roadmap.step1", label: "1단계 본문", type: "textarea", wide: true },
+            { path: "roadmap.label2", label: "2단계 라벨", type: "text" },
+            { path: "roadmap.title2", label: "2단계 제목", type: "text", wide: true },
+            { path: "roadmap.step2", label: "2단계 본문", type: "textarea", wide: true },
+            { path: "roadmap.label3", label: "3단계 라벨", type: "text" },
+            { path: "roadmap.title3", label: "3단계 제목", type: "text", wide: true },
+            { path: "roadmap.step3", label: "3단계 본문", type: "textarea", wide: true },
+            { path: "roadmap.label4", label: "4단계 라벨", type: "text" },
+            { path: "roadmap.title4", label: "4단계 제목", type: "text", wide: true },
+            { path: "roadmap.step4", label: "4단계 본문", type: "textarea", wide: true },
+            { path: "roadmap.label5", label: "5단계 라벨", type: "text" },
+            { path: "roadmap.title5", label: "5단계 제목", type: "text", wide: true },
+            { path: "roadmap.step5", label: "5단계 본문", type: "textarea", wide: true },
+            { path: "roadmap.th1", label: "표 헤더 1", type: "text" },
+            { path: "roadmap.th2", label: "표 헤더 2", type: "text" },
+            { path: "roadmap.th3", label: "표 헤더 3", type: "text" },
+            { path: "roadmap.th4", label: "표 헤더 4", type: "text" },
+            { path: "roadmap.r1c1", label: "표 1행 학년", type: "text" },
+            { path: "roadmap.r1c2", label: "표 1행 목표", type: "text" },
+            { path: "roadmap.r1c3", label: "표 1행 과제", type: "text", wide: true },
+            { path: "roadmap.r1c4", label: "표 1행 자료", type: "text", wide: true },
+            { path: "roadmap.r2c1", label: "표 2행 학년", type: "text" },
+            { path: "roadmap.r2c2", label: "표 2행 목표", type: "text" },
+            { path: "roadmap.r2c3", label: "표 2행 과제", type: "text", wide: true },
+            { path: "roadmap.r2c4", label: "표 2행 자료", type: "text", wide: true },
+            { path: "roadmap.r3c1", label: "표 3행 학년", type: "text" },
+            { path: "roadmap.r3c2", label: "표 3행 목표", type: "text" },
+            { path: "roadmap.r3c3", label: "표 3행 과제", type: "text", wide: true },
+            { path: "roadmap.r3c4", label: "표 3행 자료", type: "text", wide: true },
+            { path: "roadmap.r4c1", label: "표 4행 학년", type: "text" },
+            { path: "roadmap.r4c2", label: "표 4행 목표", type: "text" },
+            { path: "roadmap.r4c3", label: "표 4행 과제", type: "text", wide: true },
+            { path: "roadmap.r4c4", label: "표 4행 자료", type: "text", wide: true },
+            { path: "roadmap.r5c1", label: "표 5행 학년", type: "text" },
+            { path: "roadmap.r5c2", label: "표 5행 목표", type: "text" },
+            { path: "roadmap.r5c3", label: "표 5행 과제", type: "text", wide: true },
+            { path: "roadmap.r5c4", label: "표 5행 자료", type: "text", wide: true },
+            { path: "roadmap.ctaTitle", label: "로드맵 CTA 제목", type: "text", wide: true },
+            { path: "roadmap.ctaLead", label: "로드맵 CTA 안내", type: "textarea", wide: true }
           ]
         },
         {
           id: "admission",
           label: "입학테스트",
           fields: [
+            { path: "admission.eyebrow", label: "영문 라벨", type: "text" },
+            { path: "admission.pageTitle", label: "페이지 제목", type: "text", wide: true },
             { path: "admission.lead", label: "입학테스트 안내", type: "textarea", wide: true },
+            { path: "admission.processEyebrow", label: "절차 영문 라벨", type: "text" },
+            { path: "admission.processTitle", label: "절차 제목", type: "text", wide: true },
+            { path: "admission.gradeEyebrow", label: "학년별 영문 라벨", type: "text" },
+            { path: "admission.gradeTitle", label: "학년별 제목", type: "text", wide: true },
+            { path: "admission.applyEyebrow", label: "신청 영문 라벨", type: "text" },
+            { path: "admission.applyTitle", label: "신청 제목", type: "text", wide: true },
             { path: "admission.applyLead", label: "신청 안내", type: "textarea", wide: true }
           ]
         }
@@ -114,7 +179,10 @@
           id: "elementary-regular",
           label: "정규프로그램",
           fields: [
+            { path: "elementary.pageTitle", label: "페이지 제목", type: "text", wide: true },
             { path: "programs.elementary", label: "초등부 페이지 안내", type: "textarea", wide: true },
+            { path: "elementary.regularEyebrow", label: "정규 영문 라벨", type: "text" },
+            { path: "elementary.regularTitle", label: "정규프로그램 제목", type: "text", wide: true },
             { path: "elementary.regular", label: "정규프로그램 안내", type: "textarea", wide: true }
           ]
         },
@@ -122,6 +190,8 @@
           id: "elementary-clinic",
           label: "클리닉 프로그램",
           fields: [
+            { path: "elementary.clinicEyebrow", label: "클리닉 영문 라벨", type: "text" },
+            { path: "elementary.clinicTitle", label: "클리닉 제목", type: "text", wide: true },
             { path: "elementary.clinic", label: "클리닉 프로그램 안내", type: "textarea", wide: true }
           ]
         },
@@ -129,6 +199,8 @@
           id: "elementary-timetable",
           label: "시간표",
           fields: [
+            { path: "elementary.timetableEyebrow", label: "시간표 영문 라벨", type: "text" },
+            { path: "elementary.timetableTitle", label: "시간표 제목", type: "text", wide: true },
             { path: "notices.timetableElementary", label: "시간표 안내", type: "textarea", wide: true },
             { path: "notices.timetableNoteElementary", label: "시간표 참고", type: "textarea", wide: true }
           ]
@@ -137,6 +209,8 @@
           id: "elementary-care",
           label: "관리시스템",
           fields: [
+            { path: "elementary.careEyebrow", label: "관리 영문 라벨", type: "text" },
+            { path: "elementary.careTitle", label: "관리시스템 제목", type: "text", wide: true },
             { path: "elementary.care", label: "관리시스템 안내", type: "textarea", wide: true }
           ]
         }
@@ -150,7 +224,10 @@
           id: "middle-regular",
           label: "정규프로그램",
           fields: [
+            { path: "middle.pageTitle", label: "페이지 제목", type: "text", wide: true },
             { path: "middle.lead", label: "중등부 페이지 안내", type: "textarea", wide: true },
+            { path: "middle.regularEyebrow", label: "정규 영문 라벨", type: "text" },
+            { path: "middle.regularTitle", label: "정규프로그램 제목", type: "text", wide: true },
             { path: "middle.regular", label: "정규프로그램 안내", type: "textarea", wide: true }
           ]
         },
@@ -158,6 +235,8 @@
           id: "middle-exam",
           label: "내신프로그램",
           fields: [
+            { path: "middle.examEyebrow", label: "내신 영문 라벨", type: "text" },
+            { path: "middle.examTitle", label: "내신프로그램 제목", type: "text", wide: true },
             { path: "middle.exam", label: "내신프로그램 안내", type: "textarea", wide: true }
           ]
         },
@@ -165,6 +244,8 @@
           id: "middle-timetable",
           label: "시간표",
           fields: [
+            { path: "middle.timetableEyebrow", label: "시간표 영문 라벨", type: "text" },
+            { path: "middle.timetableTitle", label: "시간표 제목", type: "text", wide: true },
             { path: "notices.timetableMiddle", label: "시간표 안내", type: "textarea", wide: true },
             { path: "notices.timetableNote", label: "시간표 참고", type: "textarea", wide: true }
           ]
@@ -173,6 +254,8 @@
           id: "middle-care",
           label: "관리시스템",
           fields: [
+            { path: "middle.careEyebrow", label: "관리 영문 라벨", type: "text" },
+            { path: "middle.careTitle", label: "관리시스템 제목", type: "text", wide: true },
             { path: "middle.care", label: "관리시스템 안내", type: "textarea", wide: true }
           ]
         }
@@ -186,7 +269,10 @@
           id: "high-regular",
           label: "정규프로그램",
           fields: [
+            { path: "high.pageTitle", label: "페이지 제목", type: "text", wide: true },
             { path: "high.lead", label: "고등부 페이지 안내", type: "textarea", wide: true },
+            { path: "high.regularEyebrow", label: "정규 영문 라벨", type: "text" },
+            { path: "high.regularTitle", label: "정규프로그램 제목", type: "text", wide: true },
             { path: "high.regular", label: "정규프로그램 안내", type: "textarea", wide: true }
           ]
         },
@@ -194,6 +280,8 @@
           id: "high-exam",
           label: "내신프로그램",
           fields: [
+            { path: "high.examEyebrow", label: "내신 영문 라벨", type: "text" },
+            { path: "high.examTitle", label: "내신프로그램 제목", type: "text", wide: true },
             { path: "high.exam", label: "내신프로그램 안내", type: "textarea", wide: true }
           ]
         },
@@ -201,6 +289,8 @@
           id: "high-timetable",
           label: "시간표",
           fields: [
+            { path: "high.timetableEyebrow", label: "시간표 영문 라벨", type: "text" },
+            { path: "high.timetableTitle", label: "시간표 제목", type: "text", wide: true },
             { path: "notices.timetableHigh", label: "시간표 안내", type: "textarea", wide: true },
             { path: "notices.timetableNote", label: "시간표 참고", type: "textarea", wide: true }
           ]
@@ -209,6 +299,8 @@
           id: "high-care",
           label: "관리시스템",
           fields: [
+            { path: "high.careEyebrow", label: "관리 영문 라벨", type: "text" },
+            { path: "high.careTitle", label: "관리시스템 제목", type: "text", wide: true },
             { path: "high.care", label: "관리시스템 안내", type: "textarea", wide: true }
           ]
         }
@@ -222,7 +314,10 @@
           id: "edu",
           label: "교육정보",
           fields: [
+            { path: "information.pageTitle", label: "페이지 제목", type: "text", wide: true },
             { path: "home.infoLead", label: "입시정보 페이지 안내", type: "textarea", wide: true },
+            { path: "information.eduEyebrow", label: "교육정보 영문 라벨", type: "text" },
+            { path: "information.eduTitle", label: "교육정보 제목", type: "text", wide: true },
             { path: "notices.eduLead", label: "교육정보 안내", type: "textarea", wide: true },
             { path: "notices.newsPage", label: "교육정보 게시 안내", type: "textarea", wide: true },
             { path: "notices.news", label: "홈 교육정보 안내", type: "textarea", wide: true }
@@ -232,6 +327,8 @@
           id: "events",
           label: "설명회 소식",
           fields: [
+            { path: "information.eventEyebrow", label: "설명회 영문 라벨", type: "text" },
+            { path: "information.eventTitle", label: "설명회 제목", type: "text", wide: true },
             { path: "notices.eventLead", label: "설명회 안내", type: "textarea", wide: true },
             { path: "notices.eventPageTitle", label: "설명회 제목", type: "text", wide: true },
             { path: "notices.eventPage", label: "설명회 본문", type: "textarea", wide: true },
@@ -242,6 +339,7 @@
           id: "notices",
           label: "공지사항",
           fields: [
+            { path: "information.noticesTitle", label: "공지사항 제목", type: "text", wide: true },
             { path: "notices.boardLead", label: "공지사항 안내", type: "textarea", wide: true },
             { path: "notices.boardCat1", label: "홈 공지 1 분류", type: "text" },
             { path: "notices.boardTitle1", label: "홈 공지 1 제목", type: "text", wide: true },
@@ -261,6 +359,8 @@
           id: "faq",
           label: "FAQ",
           fields: [
+            { path: "information.faqEyebrow", label: "FAQ 영문 라벨", type: "text" },
+            { path: "information.faqTitle", label: "FAQ 제목", type: "text", wide: true },
             { path: "faq.q1", label: "질문 1", type: "text", wide: true },
             { path: "faq.a1", label: "답변 1", type: "textarea", wide: true },
             { path: "faq.q2", label: "질문 2", type: "text", wide: true },
@@ -287,6 +387,35 @@
     { key: "owner", label: "대표", type: "text" },
     { key: "bizNo", label: "사업자등록번호", type: "text" },
     { key: "registrationNo", label: "학원등록번호", type: "text" }
+  ];
+
+  // 헤더·푸터·페이지 탭에 쓰는 메뉴 이름. href는 바꾸지 않는다.
+  const MENU_FIELDS = [
+    { key: "about", label: "학원소개", type: "top" },
+    { key: "about", item: 0, label: "학원소개 · 인사말" },
+    { key: "about", item: 1, label: "학원소개 · 학원시스템" },
+    { key: "about", item: 2, label: "학원소개 · 입시로드맵" },
+    { key: "about", item: 3, label: "학원소개 · 입학테스트" },
+    { key: "elementary", label: "초등부", type: "top" },
+    { key: "elementary", item: 0, label: "초등부 · 정규프로그램" },
+    { key: "elementary", item: 1, label: "초등부 · 클리닉 프로그램" },
+    { key: "elementary", item: 2, label: "초등부 · 시간표" },
+    { key: "elementary", item: 3, label: "초등부 · 관리시스템" },
+    { key: "middle", label: "중등부", type: "top" },
+    { key: "middle", item: 0, label: "중등부 · 정규프로그램" },
+    { key: "middle", item: 1, label: "중등부 · 내신프로그램" },
+    { key: "middle", item: 2, label: "중등부 · 시간표" },
+    { key: "middle", item: 3, label: "중등부 · 관리시스템" },
+    { key: "high", label: "고등부", type: "top" },
+    { key: "high", item: 0, label: "고등부 · 정규프로그램" },
+    { key: "high", item: 1, label: "고등부 · 내신프로그램" },
+    { key: "high", item: 2, label: "고등부 · 시간표" },
+    { key: "high", item: 3, label: "고등부 · 관리시스템" },
+    { key: "information", label: "입시정보", type: "top" },
+    { key: "information", item: 0, label: "입시정보 · 교육정보" },
+    { key: "information", item: 1, label: "입시정보 · 설명회 소식" },
+    { key: "information", item: 2, label: "입시정보 · 공지사항" },
+    { key: "information", item: 3, label: "입시정보 · FAQ" }
   ];
 
   let adminUnlocked = false;
@@ -685,9 +814,46 @@
     return `<div class="admin-field${wide}"><label>${field.label}</label><input name="${name}" type="text" /></div>`;
   };
 
+  const menuFieldName = (field) => (field.type === "top"
+    ? `menu__${field.key}`
+    : `menu__${field.key}__${field.item}`);
+
+  const menuFieldMarkup = (field) => {
+    const name = menuFieldName(field);
+    const wide = field.type === "top" ? "" : " admin-field--wide";
+    const attr = field.type === "top"
+      ? `data-menu-key="${field.key}"`
+      : `data-menu-key="${field.key}" data-menu-item="${field.item}"`;
+    return `<div class="admin-field${wide}"><label>${field.label}</label><input name="${name}" type="text" ${attr} /></div>`;
+  };
+
+  const findMenu = (site, key) => (site.menu || []).find((item) => item.key === key);
+
+  const readMenuLabel = (site, field) => {
+    const item = findMenu(site, field.key);
+    if (!item) return "";
+    if (field.type === "top") return item.label || "";
+    const entry = item.items && item.items[field.item];
+    return entry ? entry[0] || "" : "";
+  };
+
+  const writeMenuLabel = (site, field, value) => {
+    const item = findMenu(site, field.key);
+    if (!item) return;
+    const next = String(value || "").trim();
+    if (field.type === "top") {
+      item.label = next || item.label;
+      return;
+    }
+    if (!Array.isArray(item.items) || !item.items[field.item]) return;
+    const href = item.items[field.item][1];
+    item.items[field.item] = [next || item.items[field.item][0], href];
+  };
+
   const mountAdminUi = () => {
     if ($("#adminOverlay")) return;
     const siteFields = SITE_FIELDS.map(fieldMarkup).join("");
+    const menuFields = MENU_FIELDS.map(menuFieldMarkup).join("");
     const panes = CONTENT_SECTIONS.map((section, index) => {
       const groups = section.groups || [];
       const showSubs = groups.length > 1;
@@ -792,6 +958,14 @@
               </div>
             </details>
 
+            <details class="admin-fold">
+              <summary><span>메뉴 이름</span></summary>
+              <div class="admin-fold-body">
+                <p class="sync-note">헤더·푸터·페이지 탭에 보이는 메뉴 이름입니다. 링크 주소는 그대로 두고 이름만 바꿉니다.</p>
+                <div class="admin-fields">${menuFields}</div>
+              </div>
+            </details>
+
             <div class="admin-tabs" id="adminContentTabs">${tabs}</div>
             ${panes}
           </form>
@@ -818,6 +992,10 @@
       const input = form.elements[field.key];
       if (input) input.value = site[field.key] == null ? "" : String(site[field.key]);
     });
+    MENU_FIELDS.forEach((field) => {
+      const input = form.elements[menuFieldName(field)];
+      if (input) input.value = readMenuLabel(site, field);
+    });
     form.querySelectorAll("[data-content-path]").forEach((input) => {
       const value = readPath(content, input.dataset.contentPath);
       input.value = value == null ? "" : String(value);
@@ -842,6 +1020,11 @@
       if (input) site[field.key] = String(input.value || "").trim();
     });
     site.phoneTel = phoneTel(site.phone);
+    if (!Array.isArray(site.menu)) site.menu = deepClone(defaults().site.menu || []);
+    MENU_FIELDS.forEach((field) => {
+      const input = form.elements[menuFieldName(field)];
+      if (input) writeMenuLabel(site, field, input.value);
+    });
     // 같은 경로가 여러 칸에 있으면 나중에 읽은 값으로 맞춘다.
     form.querySelectorAll("[data-content-path]").forEach((input) => {
       writePath(content, input.dataset.contentPath, String(input.value || "").trim());
@@ -864,6 +1047,11 @@
       if (!input) continue;
       const saved = editStamp.site[field.key] == null ? "" : String(editStamp.site[field.key]);
       if (String(input.value).trim() !== saved.trim()) return true;
+    }
+    for (const field of MENU_FIELDS) {
+      const input = form.elements[menuFieldName(field)];
+      if (!input) continue;
+      if (String(input.value).trim() !== String(readMenuLabel(editStamp.site, field)).trim()) return true;
     }
     for (const input of form.querySelectorAll("[data-content-path]")) {
       const saved = readPath(editStamp.content, input.dataset.contentPath);

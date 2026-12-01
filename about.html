@@ -18,11 +18,11 @@
   <meta name="apple-mobile-web-app-title" content="대치베스트어학원" />
   <meta name="theme-color" content="#12284B" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=46" />
-  <link rel="stylesheet" href="css/base.css?v=46" />
-  <link rel="stylesheet" href="css/components.css?v=46" />
-  <link rel="stylesheet" href="css/home.css?v=46" />
-  <link rel="stylesheet" href="css/admin.css?v=46" />
+  <link rel="stylesheet" href="css/tokens.css?v=47" />
+  <link rel="stylesheet" href="css/base.css?v=47" />
+  <link rel="stylesheet" href="css/components.css?v=47" />
+  <link rel="stylesheet" href="css/home.css?v=47" />
+  <link rel="stylesheet" href="css/admin.css?v=47" />
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -31,23 +31,23 @@
     <section class="page-hero page-hero--photo page-hero--about">
       <div class="container">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>학원소개</span></nav>
-        <h1>학원소개</h1>
+        <h1 data-c="about.pageTitle">학원소개</h1>
         <p class="lead" data-c="home.aboutLead">"열심히 했는데 점수가 안 나온다"는 말이 나오지 않도록, 수업·암기·시험·피드백을 하나의 흐름으로 묶었습니다.</p>
       </div>
     </section>
     <nav class="page-tabs" aria-label="학원소개 하위 메뉴">
       <div class="container"><ul>
-        <li><a href="about.html#greeting">인사말</a></li>
-        <li><a href="about.html#system">학원시스템</a></li>
-        <li><a href="about.html#roadmap">입시로드맵</a></li>
-        <li><a href="admission.html">입학테스트</a></li>
+        <li><a href="about.html#greeting" data-menu-sub="about.0">인사말</a></li>
+        <li><a href="about.html#system" data-menu-sub="about.1">학원시스템</a></li>
+        <li><a href="about.html#roadmap" data-menu-sub="about.2">입시로드맵</a></li>
+        <li><a href="admission.html" data-menu-sub="about.3">입학테스트</a></li>
       </ul></div>
     </nav>
 
     <section class="section" id="greeting">
       <div class="container dept">
         <div>
-          <p class="eyebrow">Greeting</p>
+          <p class="eyebrow" data-c="about.greetingEyebrow">Greeting</p>
           <h2 class="section-title" data-c="about.greetingTitle">공부한 만큼, 점수로 증명하는 학원</h2>
           <div class="lead" style="display:grid;gap:16px;margin-top:18px">
             <p data-c="about.greetingIntro">안녕하세요.
@@ -61,7 +61,7 @@
         </div>
         <div class="greeting-aside">
           <article class="card">
-            <h3>교육 철학 세 가지</h3>
+            <h3 data-c="about.philosophyHead">교육 철학 세 가지</h3>
             <ol class="philosophy">
               <li>
                 <strong data-c="about.philosophy1Title">01. 목적이 분명한 교육</strong>
@@ -78,7 +78,7 @@
             </ol>
           </article>
           <article class="card">
-            <h3>강사진</h3>
+            <h3 data-c="about.staffHead">강사진</h3>
             <p data-c="about.staffNote">담당 부서와 약력은 확정된 소개만 게시합니다. 현재 공개할 강사 소개는 없습니다.</p>
           </article>
         </div>
@@ -88,8 +88,8 @@
     <section class="section section--soft" id="system">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Academy System</p>
-          <h2 class="section-title">대치베스트어학원 학습 관리 시스템</h2>
+          <p class="eyebrow" data-c="about.systemEyebrow">Academy System</p>
+          <h2 class="section-title" data-c="about.systemTitle">대치베스트어학원 학습 관리 시스템</h2>
           <p class="section-lead" data-c="about.systemLead">가르치는 것으로 끝내지 않습니다.</p>
           <p class="section-lead" data-c="about.systemBody">매 수업 학습 내용을 확인하고, 정기적인 성취도 평가와 누적 성적 분석을 통해 부족한 부분을 끝까지 보완합니다.</p>
         </div>
@@ -189,26 +189,26 @@
     <section class="section" id="roadmap">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Roadmap</p>
-          <h2 class="section-title">초등부터 고3까지, 5단계 입시로드맵</h2>
+          <p class="eyebrow" data-c="roadmap.eyebrow">Roadmap</p>
+          <h2 class="section-title" data-c="roadmap.title">초등부터 고3까지, 5단계 입시로드맵</h2>
           <p class="section-lead" data-c="about.roadmapLead">학년별 목표 등급과 그 단계에서 해야 할 공부입니다.</p>
         </div>
         <ol class="roadmap grid grid--5">
-          <li><span class="step">초등 저학년</span><h3>읽기 습관 · 기초 문법</h3><p data-c="roadmap.step1">파닉스·리딩 레벨업, 기초 어휘, 문장 구조 감각 형성.</p></li>
-          <li><span class="step">초등 고학년</span><h3>문법 완성 · 서술형 준비</h3><p data-c="roadmap.step2">중등 교과 문법 선행, 영작 훈련, 어휘 암기 습관 정착.</p></li>
-          <li><span class="step">중등</span><h3>내신 A등급 · 독해 기반</h3><p data-c="roadmap.step3">교과서 본문 완전 암기, 학교별 내신 대비, 고등 독해 준비.</p></li>
-          <li><span class="step">고1 ~ 고2</span><h3>내신 1등급 · 모의고사 2등급</h3><p data-c="roadmap.step4">지문 종합 분석, 서술형·변형문제 대비, 모의고사 유형 훈련.</p></li>
-          <li><span class="step">고3</span><h3>수능 1등급 완성</h3><p data-c="roadmap.step5">기출 분석, 격주 모의고사, 누적 성적표로 약점 유형 집중 보완.</p></li>
+          <li><span class="step" data-c="roadmap.label1">초등 저학년</span><h3 data-c="roadmap.title1">읽기 습관 · 기초 문법</h3><p data-c="roadmap.step1">파닉스·리딩 레벨업, 기초 어휘, 문장 구조 감각 형성.</p></li>
+          <li><span class="step" data-c="roadmap.label2">초등 고학년</span><h3 data-c="roadmap.title2">문법 완성 · 서술형 준비</h3><p data-c="roadmap.step2">중등 교과 문법 선행, 영작 훈련, 어휘 암기 습관 정착.</p></li>
+          <li><span class="step" data-c="roadmap.label3">중등</span><h3 data-c="roadmap.title3">내신 A등급 · 독해 기반</h3><p data-c="roadmap.step3">교과서 본문 완전 암기, 학교별 내신 대비, 고등 독해 준비.</p></li>
+          <li><span class="step" data-c="roadmap.label4">고1 ~ 고2</span><h3 data-c="roadmap.title4">내신 1등급 · 모의고사 2등급</h3><p data-c="roadmap.step4">지문 종합 분석, 서술형·변형문제 대비, 모의고사 유형 훈련.</p></li>
+          <li><span class="step" data-c="roadmap.label5">고3</span><h3 data-c="roadmap.title5">수능 1등급 완성</h3><p data-c="roadmap.step5">기출 분석, 격주 모의고사, 누적 성적표로 약점 유형 집중 보완.</p></li>
         </ol>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>학년</th><th>목표</th><th>핵심 과제</th><th>주요 자료</th></tr></thead>
+            <thead><tr><th data-c="roadmap.th1">학년</th><th data-c="roadmap.th2">목표</th><th data-c="roadmap.th3">핵심 과제</th><th data-c="roadmap.th4">주요 자료</th></tr></thead>
             <tbody>
-              <tr><td>초3 ~ 초4</td><td>읽기 습관</td><td>리딩 레벨업 · 기초 어휘</td><td>단어장 · 리딩 노트</td></tr>
-              <tr><td>초5 ~ 초6</td><td>문법 완성</td><td>중등 문법 선행 · 영작</td><td>문법 개념자료</td></tr>
-              <tr><td>중1 ~ 중3</td><td>내신 A등급</td><td>본문 암기 · 학교별 내신</td><td>문장암기장 · 문장시험</td></tr>
-              <tr><td>고1 ~ 고2</td><td>내신 1등급</td><td>지문 분석 · 서술형</td><td>지문 종합 분석 자료</td></tr>
-              <tr><td>고3</td><td>수능 1등급</td><td>기출 · 유형 보완</td><td>모의고사 단어장 · 누적 성적표</td></tr>
+              <tr><td data-c="roadmap.r1c1">초3 ~ 초4</td><td data-c="roadmap.r1c2">읽기 습관</td><td data-c="roadmap.r1c3">리딩 레벨업 · 기초 어휘</td><td data-c="roadmap.r1c4">단어장 · 리딩 노트</td></tr>
+              <tr><td data-c="roadmap.r2c1">초5 ~ 초6</td><td data-c="roadmap.r2c2">문법 완성</td><td data-c="roadmap.r2c3">중등 문법 선행 · 영작</td><td data-c="roadmap.r2c4">문법 개념자료</td></tr>
+              <tr><td data-c="roadmap.r3c1">중1 ~ 중3</td><td data-c="roadmap.r3c2">내신 A등급</td><td data-c="roadmap.r3c3">본문 암기 · 학교별 내신</td><td data-c="roadmap.r3c4">문장암기장 · 문장시험</td></tr>
+              <tr><td data-c="roadmap.r4c1">고1 ~ 고2</td><td data-c="roadmap.r4c2">내신 1등급</td><td data-c="roadmap.r4c3">지문 분석 · 서술형</td><td data-c="roadmap.r4c4">지문 종합 분석 자료</td></tr>
+              <tr><td data-c="roadmap.r5c1">고3</td><td data-c="roadmap.r5c2">수능 1등급</td><td data-c="roadmap.r5c3">기출 · 유형 보완</td><td data-c="roadmap.r5c4">모의고사 단어장 · 누적 성적표</td></tr>
             </tbody>
           </table>
         </div>
@@ -217,15 +217,15 @@
 
     <section class="section section--soft">
       <div class="container cta-band">
-        <div><h2>우리 아이는 지금 어느 단계일까요?</h2><p>입학테스트로 현재 위치를 확인하고 목표 등급까지의 계획을 받아 보세요.</p></div>
+        <div><h2 data-c="roadmap.ctaTitle">우리 아이는 지금 어느 단계일까요?</h2><p data-c="roadmap.ctaLead">입학테스트로 현재 위치를 확인하고 목표 등급까지의 계획을 받아 보세요.</p></div>
         <a class="btn btn--light" data-form="test" href="https://forms.gle/56UrF6DMBsJvN71w8">입학테스트 신청</a>
       </div>
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/content.js?v=46"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/site.js?v=46"></script>
-  <script src="js/admin.js?v=46"></script>
+  <script src="js/content.js?v=47"></script>
+  <script src="js/config.js?v=47"></script>
+  <script src="js/site.js?v=47"></script>
+  <script src="js/admin.js?v=47"></script>
 </body>
 </html>

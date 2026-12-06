@@ -17,6 +17,7 @@
   // home.css: 모바일 min-height 460, PC(≥1024) 620. cover 기준 여유를 둔 권장 크기.
   const BANNER_SIZE_HINT = "PC 1920×800 · 모바일 1080×720 (cover 기준, JPG/PNG/WebP)";
   const BANNER_MAX_COUNT = 8;
+  const ACCORDION_STATE_KEY = "dcbesteng_admin_accordion_v1";
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -33,37 +34,37 @@
           id: "home-main",
           label: "홈 화면",
           fields: [
-            { type: "banners", label: "히어로 배너" },
-            { path: "home.programsTitle", label: "부서 소개 제목", type: "text", wide: true },
-            { path: "home.programsLead", label: "부서 소개 안내", type: "textarea", wide: true },
-            { path: "programs.elementary", label: "초등부 카드 설명", type: "textarea", wide: true },
-            { path: "programs.middle", label: "중등부 카드 설명", type: "textarea", wide: true },
-            { path: "programs.high", label: "고등부 카드 설명", type: "textarea", wide: true },
-            { path: "home.systemEyebrow", label: "학습 자료 영문 라벨", type: "text" },
-            { path: "home.systemTitle", label: "학습 자료 제목", type: "text", wide: true },
-            { path: "home.systemLead", label: "학습 자료 안내", type: "textarea", wide: true },
-            { path: "materials.sentenceTitle", label: "문장암기장 제목", type: "text" },
-            { path: "materials.sentence", label: "문장암기장 설명", type: "textarea", wide: true },
-            { path: "materials.blankTitle", label: "빈칸 문장시험 제목", type: "text" },
-            { path: "materials.blank", label: "빈칸 문장시험 설명", type: "textarea", wide: true },
-            { path: "materials.analysisTitle", label: "지문 종합 분석 제목", type: "text" },
-            { path: "materials.analysis", label: "지문 종합 분석 설명", type: "textarea", wide: true },
-            { path: "materials.vocabTitle", label: "모의고사 단어장 제목", type: "text" },
-            { path: "materials.vocab", label: "모의고사 단어장 설명", type: "textarea", wide: true },
-            { path: "materials.reportTitle", label: "누적 성적표 제목", type: "text" },
-            { path: "materials.report", label: "누적 성적표 설명", type: "textarea", wide: true },
-            { path: "materials.retryTitle", label: "오답 재시험지 제목", type: "text" },
-            { path: "materials.retry", label: "오답 재시험지 설명", type: "textarea", wide: true },
-            { path: "home.noticesTitle", label: "홈 공지사항 제목", type: "text", wide: true },
-            { path: "home.infoEyebrow", label: "입시정보 영문 라벨", type: "text" },
-            { path: "home.infoTitle", label: "입시정보 제목", type: "text", wide: true },
-            { path: "home.infoEduTitle", label: "홈 교육정보 제목", type: "text" },
-            { path: "home.infoEventTitle", label: "홈 설명회 제목", type: "text" },
-            { path: "home.infoLead", label: "입시정보 안내", type: "textarea", wide: true },
-            { path: "notices.news", label: "홈 교육정보 안내", type: "textarea", wide: true },
-            { path: "notices.event", label: "홈 설명회 안내", type: "textarea", wide: true },
-            { path: "home.ctaTitle", label: "상담 CTA 제목", type: "text", wide: true },
-            { path: "home.ctaLead", label: "상담 CTA 안내", type: "textarea", wide: true }
+            { type: "banners", label: "히어로 배너", section: "히어로 배너", sectionId: "banners" },
+            { path: "home.programsTitle", label: "부서 소개 제목", type: "text", wide: true, section: "부서 소개", sectionId: "programs" },
+            { path: "home.programsLead", label: "부서 소개 안내", type: "textarea", wide: true, section: "부서 소개", sectionId: "programs" },
+            { path: "programs.elementary", label: "초등부 카드 설명", type: "textarea", wide: true, section: "부서 소개", sectionId: "programs" },
+            { path: "programs.middle", label: "중등부 카드 설명", type: "textarea", wide: true, section: "부서 소개", sectionId: "programs" },
+            { path: "programs.high", label: "고등부 카드 설명", type: "textarea", wide: true, section: "부서 소개", sectionId: "programs" },
+            { path: "home.systemEyebrow", label: "학습 자료 영문 라벨", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "home.systemTitle", label: "학습 자료 제목", type: "text", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "home.systemLead", label: "학습 자료 안내", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "materials.sentenceTitle", label: "문장암기장 제목", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "materials.sentence", label: "문장암기장 설명", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "materials.blankTitle", label: "빈칸 문장시험 제목", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "materials.blank", label: "빈칸 문장시험 설명", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "materials.analysisTitle", label: "지문 종합 분석 제목", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "materials.analysis", label: "지문 종합 분석 설명", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "materials.vocabTitle", label: "모의고사 단어장 제목", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "materials.vocab", label: "모의고사 단어장 설명", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "materials.reportTitle", label: "누적 성적표 제목", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "materials.report", label: "누적 성적표 설명", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "materials.retryTitle", label: "오답 재시험지 제목", type: "text", section: "학습 자료", sectionId: "materials" },
+            { path: "materials.retry", label: "오답 재시험지 설명", type: "textarea", wide: true, section: "학습 자료", sectionId: "materials" },
+            { path: "home.noticesTitle", label: "홈 공지사항 제목", type: "text", wide: true, section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "home.infoEyebrow", label: "입시정보 영문 라벨", type: "text", section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "home.infoTitle", label: "입시정보 제목", type: "text", wide: true, section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "home.infoEduTitle", label: "홈 교육정보 제목", type: "text", section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "home.infoEventTitle", label: "홈 설명회 제목", type: "text", section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "home.infoLead", label: "입시정보 안내", type: "textarea", wide: true, section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "notices.news", label: "홈 교육정보 안내", type: "textarea", wide: true, section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "notices.event", label: "홈 설명회 안내", type: "textarea", wide: true, section: "홈 공지·입시정보", sectionId: "home-info" },
+            { path: "home.ctaTitle", label: "상담 CTA 제목", type: "text", wide: true, section: "상담 CTA", sectionId: "cta" },
+            { path: "home.ctaLead", label: "상담 CTA 안내", type: "textarea", wide: true, section: "상담 CTA", sectionId: "cta" }
           ]
         }
       ]
@@ -76,101 +77,101 @@
           id: "greeting",
           label: "인사말",
           fields: [
-            { path: "about.pageTitle", label: "페이지 제목", type: "text", wide: true },
-            { path: "home.aboutLead", label: "페이지 안내", type: "textarea", wide: true },
-            { path: "about.greetingEyebrow", label: "인사말 영문 라벨", type: "text" },
-            { path: "about.greetingTitle", label: "인사말 제목", type: "text", wide: true },
-            { path: "about.philosophyHead", label: "교육 철학 제목", type: "text", wide: true },
-            { path: "about.staffHead", label: "강사진 제목", type: "text", wide: true },
-            { path: "about.greetingIntro", label: "인사 인사말", type: "textarea", wide: true },
-            { path: "about.greetingP1", label: "본문 1", type: "textarea", wide: true },
-            { path: "about.greetingP2", label: "본문 2", type: "textarea", wide: true },
-            { path: "about.greetingP3", label: "본문 3", type: "textarea", wide: true },
-            { path: "about.greetingP4", label: "본문 4", type: "textarea", wide: true },
-            { path: "about.greetingSign", label: "서명", type: "text", wide: true },
-            { path: "about.philosophy1Title", label: "철학 1 제목", type: "text", wide: true },
-            { path: "about.philosophy1Body", label: "철학 1 본문", type: "textarea", wide: true },
-            { path: "about.philosophy2Title", label: "철학 2 제목", type: "text", wide: true },
-            { path: "about.philosophy2Body", label: "철학 2 본문", type: "textarea", wide: true },
-            { path: "about.philosophy3Title", label: "철학 3 제목", type: "text", wide: true },
-            { path: "about.philosophy3Body", label: "철학 3 본문", type: "textarea", wide: true },
-            { path: "about.staffNote", label: "강사진 안내", type: "textarea", wide: true }
+            { path: "about.pageTitle", label: "페이지 제목", type: "text", wide: true, section: "페이지 공통", sectionId: "page" },
+            { path: "home.aboutLead", label: "페이지 안내", type: "textarea", wide: true, section: "페이지 공통", sectionId: "page" },
+            { path: "about.greetingEyebrow", label: "인사말 영문 라벨", type: "text", section: "페이지 공통", sectionId: "page" },
+            { path: "about.greetingTitle", label: "인사말 제목", type: "text", wide: true, section: "페이지 공통", sectionId: "page" },
+            { path: "about.philosophyHead", label: "교육 철학 제목", type: "text", wide: true, section: "페이지 공통", sectionId: "page" },
+            { path: "about.staffHead", label: "강사진 제목", type: "text", wide: true, section: "페이지 공통", sectionId: "page" },
+            { path: "about.greetingIntro", label: "인사 인사말", type: "textarea", wide: true, section: "인사말 본문", sectionId: "greeting-body" },
+            { path: "about.greetingP1", label: "본문 1", type: "textarea", wide: true, section: "인사말 본문", sectionId: "greeting-body" },
+            { path: "about.greetingP2", label: "본문 2", type: "textarea", wide: true, section: "인사말 본문", sectionId: "greeting-body" },
+            { path: "about.greetingP3", label: "본문 3", type: "textarea", wide: true, section: "인사말 본문", sectionId: "greeting-body" },
+            { path: "about.greetingP4", label: "본문 4", type: "textarea", wide: true, section: "인사말 본문", sectionId: "greeting-body" },
+            { path: "about.greetingSign", label: "서명", type: "text", wide: true, section: "인사말 본문", sectionId: "greeting-body" },
+            { path: "about.philosophy1Title", label: "철학 1 제목", type: "text", wide: true, section: "교육 철학", sectionId: "philosophy" },
+            { path: "about.philosophy1Body", label: "철학 1 본문", type: "textarea", wide: true, section: "교육 철학", sectionId: "philosophy" },
+            { path: "about.philosophy2Title", label: "철학 2 제목", type: "text", wide: true, section: "교육 철학", sectionId: "philosophy" },
+            { path: "about.philosophy2Body", label: "철학 2 본문", type: "textarea", wide: true, section: "교육 철학", sectionId: "philosophy" },
+            { path: "about.philosophy3Title", label: "철학 3 제목", type: "text", wide: true, section: "교육 철학", sectionId: "philosophy" },
+            { path: "about.philosophy3Body", label: "철학 3 본문", type: "textarea", wide: true, section: "교육 철학", sectionId: "philosophy" },
+            { path: "about.staffNote", label: "강사진 안내", type: "textarea", wide: true, section: "강사진", sectionId: "staff" }
           ]
         },
         {
           id: "system",
           label: "학원시스템",
           fields: [
-            { path: "about.systemEyebrow", label: "학원시스템 영문 라벨", type: "text" },
-            { path: "about.systemTitle", label: "학원시스템 제목", type: "text", wide: true },
-            { path: "about.systemLead", label: "학원시스템 짧은 안내", type: "textarea", wide: true },
-            { path: "about.systemBody", label: "학원시스템 본문", type: "textarea", wide: true }
+            { path: "about.systemEyebrow", label: "학원시스템 영문 라벨", type: "text", section: "학원시스템", sectionId: "system" },
+            { path: "about.systemTitle", label: "학원시스템 제목", type: "text", wide: true, section: "학원시스템", sectionId: "system" },
+            { path: "about.systemLead", label: "학원시스템 짧은 안내", type: "textarea", wide: true, section: "학원시스템", sectionId: "system" },
+            { path: "about.systemBody", label: "학원시스템 본문", type: "textarea", wide: true, section: "학원시스템", sectionId: "system" }
           ]
         },
         {
           id: "roadmap",
           label: "입시로드맵",
           fields: [
-            { path: "roadmap.eyebrow", label: "로드맵 영문 라벨", type: "text" },
-            { path: "roadmap.title", label: "로드맵 큰 제목", type: "text", wide: true },
-            { path: "about.roadmapLead", label: "로드맵 안내", type: "textarea", wide: true },
-            { path: "roadmap.label1", label: "1단계 라벨", type: "text" },
-            { path: "roadmap.title1", label: "1단계 제목", type: "text", wide: true },
-            { path: "roadmap.step1", label: "1단계 본문", type: "textarea", wide: true },
-            { path: "roadmap.label2", label: "2단계 라벨", type: "text" },
-            { path: "roadmap.title2", label: "2단계 제목", type: "text", wide: true },
-            { path: "roadmap.step2", label: "2단계 본문", type: "textarea", wide: true },
-            { path: "roadmap.label3", label: "3단계 라벨", type: "text" },
-            { path: "roadmap.title3", label: "3단계 제목", type: "text", wide: true },
-            { path: "roadmap.step3", label: "3단계 본문", type: "textarea", wide: true },
-            { path: "roadmap.label4", label: "4단계 라벨", type: "text" },
-            { path: "roadmap.title4", label: "4단계 제목", type: "text", wide: true },
-            { path: "roadmap.step4", label: "4단계 본문", type: "textarea", wide: true },
-            { path: "roadmap.label5", label: "5단계 라벨", type: "text" },
-            { path: "roadmap.title5", label: "5단계 제목", type: "text", wide: true },
-            { path: "roadmap.step5", label: "5단계 본문", type: "textarea", wide: true },
-            { path: "roadmap.th1", label: "표 헤더 1", type: "text" },
-            { path: "roadmap.th2", label: "표 헤더 2", type: "text" },
-            { path: "roadmap.th3", label: "표 헤더 3", type: "text" },
-            { path: "roadmap.th4", label: "표 헤더 4", type: "text" },
-            { path: "roadmap.r1c1", label: "표 1행 학년", type: "text" },
-            { path: "roadmap.r1c2", label: "표 1행 목표", type: "text" },
-            { path: "roadmap.r1c3", label: "표 1행 과제", type: "text", wide: true },
-            { path: "roadmap.r1c4", label: "표 1행 자료", type: "text", wide: true },
-            { path: "roadmap.r2c1", label: "표 2행 학년", type: "text" },
-            { path: "roadmap.r2c2", label: "표 2행 목표", type: "text" },
-            { path: "roadmap.r2c3", label: "표 2행 과제", type: "text", wide: true },
-            { path: "roadmap.r2c4", label: "표 2행 자료", type: "text", wide: true },
-            { path: "roadmap.r3c1", label: "표 3행 학년", type: "text" },
-            { path: "roadmap.r3c2", label: "표 3행 목표", type: "text" },
-            { path: "roadmap.r3c3", label: "표 3행 과제", type: "text", wide: true },
-            { path: "roadmap.r3c4", label: "표 3행 자료", type: "text", wide: true },
-            { path: "roadmap.r4c1", label: "표 4행 학년", type: "text" },
-            { path: "roadmap.r4c2", label: "표 4행 목표", type: "text" },
-            { path: "roadmap.r4c3", label: "표 4행 과제", type: "text", wide: true },
-            { path: "roadmap.r4c4", label: "표 4행 자료", type: "text", wide: true },
-            { path: "roadmap.r5c1", label: "표 5행 학년", type: "text" },
-            { path: "roadmap.r5c2", label: "표 5행 목표", type: "text" },
-            { path: "roadmap.r5c3", label: "표 5행 과제", type: "text", wide: true },
-            { path: "roadmap.r5c4", label: "표 5행 자료", type: "text", wide: true },
-            { path: "roadmap.ctaTitle", label: "로드맵 CTA 제목", type: "text", wide: true },
-            { path: "roadmap.ctaLead", label: "로드맵 CTA 안내", type: "textarea", wide: true }
+            { path: "roadmap.eyebrow", label: "로드맵 영문 라벨", type: "text", section: "로드맵 소개", sectionId: "roadmap-intro" },
+            { path: "roadmap.title", label: "로드맵 큰 제목", type: "text", wide: true, section: "로드맵 소개", sectionId: "roadmap-intro" },
+            { path: "about.roadmapLead", label: "로드맵 안내", type: "textarea", wide: true, section: "로드맵 소개", sectionId: "roadmap-intro" },
+            { path: "roadmap.label1", label: "1단계 라벨", type: "text", section: "1단계", sectionId: "step1" },
+            { path: "roadmap.title1", label: "1단계 제목", type: "text", wide: true, section: "1단계", sectionId: "step1" },
+            { path: "roadmap.step1", label: "1단계 본문", type: "textarea", wide: true, section: "1단계", sectionId: "step1" },
+            { path: "roadmap.label2", label: "2단계 라벨", type: "text", section: "2단계", sectionId: "step2" },
+            { path: "roadmap.title2", label: "2단계 제목", type: "text", wide: true, section: "2단계", sectionId: "step2" },
+            { path: "roadmap.step2", label: "2단계 본문", type: "textarea", wide: true, section: "2단계", sectionId: "step2" },
+            { path: "roadmap.label3", label: "3단계 라벨", type: "text", section: "3단계", sectionId: "step3" },
+            { path: "roadmap.title3", label: "3단계 제목", type: "text", wide: true, section: "3단계", sectionId: "step3" },
+            { path: "roadmap.step3", label: "3단계 본문", type: "textarea", wide: true, section: "3단계", sectionId: "step3" },
+            { path: "roadmap.label4", label: "4단계 라벨", type: "text", section: "4단계", sectionId: "step4" },
+            { path: "roadmap.title4", label: "4단계 제목", type: "text", wide: true, section: "4단계", sectionId: "step4" },
+            { path: "roadmap.step4", label: "4단계 본문", type: "textarea", wide: true, section: "4단계", sectionId: "step4" },
+            { path: "roadmap.label5", label: "5단계 라벨", type: "text", section: "5단계", sectionId: "step5" },
+            { path: "roadmap.title5", label: "5단계 제목", type: "text", wide: true, section: "5단계", sectionId: "step5" },
+            { path: "roadmap.step5", label: "5단계 본문", type: "textarea", wide: true, section: "5단계", sectionId: "step5" },
+            { path: "roadmap.th1", label: "표 헤더 1", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.th2", label: "표 헤더 2", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.th3", label: "표 헤더 3", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.th4", label: "표 헤더 4", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r1c1", label: "표 1행 학년", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r1c2", label: "표 1행 목표", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r1c3", label: "표 1행 과제", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r1c4", label: "표 1행 자료", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r2c1", label: "표 2행 학년", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r2c2", label: "표 2행 목표", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r2c3", label: "표 2행 과제", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r2c4", label: "표 2행 자료", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r3c1", label: "표 3행 학년", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r3c2", label: "표 3행 목표", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r3c3", label: "표 3행 과제", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r3c4", label: "표 3행 자료", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r4c1", label: "표 4행 학년", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r4c2", label: "표 4행 목표", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r4c3", label: "표 4행 과제", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r4c4", label: "표 4행 자료", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r5c1", label: "표 5행 학년", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r5c2", label: "표 5행 목표", type: "text", section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r5c3", label: "표 5행 과제", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.r5c4", label: "표 5행 자료", type: "text", wide: true, section: "로드맵 표", sectionId: "roadmap-table" },
+            { path: "roadmap.ctaTitle", label: "로드맵 CTA 제목", type: "text", wide: true, section: "로드맵 CTA", sectionId: "roadmap-cta" },
+            { path: "roadmap.ctaLead", label: "로드맵 CTA 안내", type: "textarea", wide: true, section: "로드맵 CTA", sectionId: "roadmap-cta" }
           ]
         },
         {
           id: "admission",
           label: "입학테스트",
           fields: [
-            { path: "admission.eyebrow", label: "영문 라벨", type: "text" },
-            { path: "admission.pageTitle", label: "페이지 제목", type: "text", wide: true },
-            { path: "admission.lead", label: "입학테스트 안내", type: "textarea", wide: true },
-            { path: "admission.processEyebrow", label: "절차 영문 라벨", type: "text" },
-            { path: "admission.processTitle", label: "절차 제목", type: "text", wide: true },
-            { path: "admission.gradeEyebrow", label: "학년별 영문 라벨", type: "text" },
-            { path: "admission.gradeTitle", label: "학년별 제목", type: "text", wide: true },
-            { path: "admission.applyEyebrow", label: "신청 영문 라벨", type: "text" },
-            { path: "admission.applyTitle", label: "신청 제목", type: "text", wide: true },
-            { path: "admission.applyLead", label: "신청 안내", type: "textarea", wide: true }
+            { path: "admission.eyebrow", label: "영문 라벨", type: "text", section: "입학테스트 소개", sectionId: "admission-intro" },
+            { path: "admission.pageTitle", label: "페이지 제목", type: "text", wide: true, section: "입학테스트 소개", sectionId: "admission-intro" },
+            { path: "admission.lead", label: "입학테스트 안내", type: "textarea", wide: true, section: "입학테스트 소개", sectionId: "admission-intro" },
+            { path: "admission.processEyebrow", label: "절차 영문 라벨", type: "text", section: "절차·학년별", sectionId: "admission-process" },
+            { path: "admission.processTitle", label: "절차 제목", type: "text", wide: true, section: "절차·학년별", sectionId: "admission-process" },
+            { path: "admission.gradeEyebrow", label: "학년별 영문 라벨", type: "text", section: "절차·학년별", sectionId: "admission-process" },
+            { path: "admission.gradeTitle", label: "학년별 제목", type: "text", wide: true, section: "절차·학년별", sectionId: "admission-process" },
+            { path: "admission.applyEyebrow", label: "신청 영문 라벨", type: "text", section: "신청", sectionId: "admission-apply" },
+            { path: "admission.applyTitle", label: "신청 제목", type: "text", wide: true, section: "신청", sectionId: "admission-apply" },
+            { path: "admission.applyLead", label: "신청 안내", type: "textarea", wide: true, section: "신청", sectionId: "admission-apply" }
           ]
         }
       ]
@@ -183,39 +184,39 @@
           id: "elementary-regular",
           label: "정규프로그램",
           fields: [
-            { path: "elementary.pageTitle", label: "페이지 제목", type: "text", wide: true },
-            { path: "programs.elementary", label: "초등부 페이지 안내", type: "textarea", wide: true },
-            { path: "elementary.regularEyebrow", label: "정규 영문 라벨", type: "text" },
-            { path: "elementary.regularTitle", label: "정규프로그램 제목", type: "text", wide: true },
-            { path: "elementary.regular", label: "정규프로그램 안내", type: "textarea", wide: true }
+            { path: "elementary.pageTitle", label: "페이지 제목", type: "text", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "programs.elementary", label: "초등부 페이지 안내", type: "textarea", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "elementary.regularEyebrow", label: "정규 영문 라벨", type: "text", section: "페이지·정규", sectionId: "regular" },
+            { path: "elementary.regularTitle", label: "정규프로그램 제목", type: "text", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "elementary.regular", label: "정규프로그램 안내", type: "textarea", wide: true, section: "페이지·정규", sectionId: "regular" }
           ]
         },
         {
           id: "elementary-clinic",
           label: "클리닉 프로그램",
           fields: [
-            { path: "elementary.clinicEyebrow", label: "클리닉 영문 라벨", type: "text" },
-            { path: "elementary.clinicTitle", label: "클리닉 제목", type: "text", wide: true },
-            { path: "elementary.clinic", label: "클리닉 프로그램 안내", type: "textarea", wide: true }
+            { path: "elementary.clinicEyebrow", label: "클리닉 영문 라벨", type: "text", section: "클리닉 프로그램", sectionId: "clinic" },
+            { path: "elementary.clinicTitle", label: "클리닉 제목", type: "text", wide: true, section: "클리닉 프로그램", sectionId: "clinic" },
+            { path: "elementary.clinic", label: "클리닉 프로그램 안내", type: "textarea", wide: true, section: "클리닉 프로그램", sectionId: "clinic" }
           ]
         },
         {
           id: "elementary-timetable",
           label: "시간표",
           fields: [
-            { path: "elementary.timetableEyebrow", label: "시간표 영문 라벨", type: "text" },
-            { path: "elementary.timetableTitle", label: "시간표 제목", type: "text", wide: true },
-            { path: "notices.timetableElementary", label: "시간표 안내", type: "textarea", wide: true },
-            { path: "notices.timetableNoteElementary", label: "시간표 참고", type: "textarea", wide: true }
+            { path: "elementary.timetableEyebrow", label: "시간표 영문 라벨", type: "text", section: "시간표", sectionId: "timetable" },
+            { path: "elementary.timetableTitle", label: "시간표 제목", type: "text", wide: true, section: "시간표", sectionId: "timetable" },
+            { path: "notices.timetableElementary", label: "시간표 안내", type: "textarea", wide: true, section: "시간표", sectionId: "timetable" },
+            { path: "notices.timetableNoteElementary", label: "시간표 참고", type: "textarea", wide: true, section: "시간표", sectionId: "timetable" }
           ]
         },
         {
           id: "elementary-care",
           label: "관리시스템",
           fields: [
-            { path: "elementary.careEyebrow", label: "관리 영문 라벨", type: "text" },
-            { path: "elementary.careTitle", label: "관리시스템 제목", type: "text", wide: true },
-            { path: "elementary.care", label: "관리시스템 안내", type: "textarea", wide: true }
+            { path: "elementary.careEyebrow", label: "관리 영문 라벨", type: "text", section: "관리시스템", sectionId: "care" },
+            { path: "elementary.careTitle", label: "관리시스템 제목", type: "text", wide: true, section: "관리시스템", sectionId: "care" },
+            { path: "elementary.care", label: "관리시스템 안내", type: "textarea", wide: true, section: "관리시스템", sectionId: "care" }
           ]
         }
       ]
@@ -228,39 +229,39 @@
           id: "middle-regular",
           label: "정규프로그램",
           fields: [
-            { path: "middle.pageTitle", label: "페이지 제목", type: "text", wide: true },
-            { path: "middle.lead", label: "중등부 페이지 안내", type: "textarea", wide: true },
-            { path: "middle.regularEyebrow", label: "정규 영문 라벨", type: "text" },
-            { path: "middle.regularTitle", label: "정규프로그램 제목", type: "text", wide: true },
-            { path: "middle.regular", label: "정규프로그램 안내", type: "textarea", wide: true }
+            { path: "middle.pageTitle", label: "페이지 제목", type: "text", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "middle.lead", label: "중등부 페이지 안내", type: "textarea", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "middle.regularEyebrow", label: "정규 영문 라벨", type: "text", section: "페이지·정규", sectionId: "regular" },
+            { path: "middle.regularTitle", label: "정규프로그램 제목", type: "text", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "middle.regular", label: "정규프로그램 안내", type: "textarea", wide: true, section: "페이지·정규", sectionId: "regular" }
           ]
         },
         {
           id: "middle-exam",
           label: "내신프로그램",
           fields: [
-            { path: "middle.examEyebrow", label: "내신 영문 라벨", type: "text" },
-            { path: "middle.examTitle", label: "내신프로그램 제목", type: "text", wide: true },
-            { path: "middle.exam", label: "내신프로그램 안내", type: "textarea", wide: true }
+            { path: "middle.examEyebrow", label: "내신 영문 라벨", type: "text", section: "내신프로그램", sectionId: "exam" },
+            { path: "middle.examTitle", label: "내신프로그램 제목", type: "text", wide: true, section: "내신프로그램", sectionId: "exam" },
+            { path: "middle.exam", label: "내신프로그램 안내", type: "textarea", wide: true, section: "내신프로그램", sectionId: "exam" }
           ]
         },
         {
           id: "middle-timetable",
           label: "시간표",
           fields: [
-            { path: "middle.timetableEyebrow", label: "시간표 영문 라벨", type: "text" },
-            { path: "middle.timetableTitle", label: "시간표 제목", type: "text", wide: true },
-            { path: "notices.timetableMiddle", label: "시간표 안내", type: "textarea", wide: true },
-            { path: "notices.timetableNote", label: "시간표 참고", type: "textarea", wide: true }
+            { path: "middle.timetableEyebrow", label: "시간표 영문 라벨", type: "text", section: "시간표", sectionId: "timetable" },
+            { path: "middle.timetableTitle", label: "시간표 제목", type: "text", wide: true, section: "시간표", sectionId: "timetable" },
+            { path: "notices.timetableMiddle", label: "시간표 안내", type: "textarea", wide: true, section: "시간표", sectionId: "timetable" },
+            { path: "notices.timetableNote", label: "시간표 참고", type: "textarea", wide: true, section: "시간표", sectionId: "timetable" }
           ]
         },
         {
           id: "middle-care",
           label: "관리시스템",
           fields: [
-            { path: "middle.careEyebrow", label: "관리 영문 라벨", type: "text" },
-            { path: "middle.careTitle", label: "관리시스템 제목", type: "text", wide: true },
-            { path: "middle.care", label: "관리시스템 안내", type: "textarea", wide: true }
+            { path: "middle.careEyebrow", label: "관리 영문 라벨", type: "text", section: "관리시스템", sectionId: "care" },
+            { path: "middle.careTitle", label: "관리시스템 제목", type: "text", wide: true, section: "관리시스템", sectionId: "care" },
+            { path: "middle.care", label: "관리시스템 안내", type: "textarea", wide: true, section: "관리시스템", sectionId: "care" }
           ]
         }
       ]
@@ -273,39 +274,39 @@
           id: "high-regular",
           label: "정규프로그램",
           fields: [
-            { path: "high.pageTitle", label: "페이지 제목", type: "text", wide: true },
-            { path: "high.lead", label: "고등부 페이지 안내", type: "textarea", wide: true },
-            { path: "high.regularEyebrow", label: "정규 영문 라벨", type: "text" },
-            { path: "high.regularTitle", label: "정규프로그램 제목", type: "text", wide: true },
-            { path: "high.regular", label: "정규프로그램 안내", type: "textarea", wide: true }
+            { path: "high.pageTitle", label: "페이지 제목", type: "text", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "high.lead", label: "고등부 페이지 안내", type: "textarea", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "high.regularEyebrow", label: "정규 영문 라벨", type: "text", section: "페이지·정규", sectionId: "regular" },
+            { path: "high.regularTitle", label: "정규프로그램 제목", type: "text", wide: true, section: "페이지·정규", sectionId: "regular" },
+            { path: "high.regular", label: "정규프로그램 안내", type: "textarea", wide: true, section: "페이지·정규", sectionId: "regular" }
           ]
         },
         {
           id: "high-exam",
           label: "내신프로그램",
           fields: [
-            { path: "high.examEyebrow", label: "내신 영문 라벨", type: "text" },
-            { path: "high.examTitle", label: "내신프로그램 제목", type: "text", wide: true },
-            { path: "high.exam", label: "내신프로그램 안내", type: "textarea", wide: true }
+            { path: "high.examEyebrow", label: "내신 영문 라벨", type: "text", section: "내신프로그램", sectionId: "exam" },
+            { path: "high.examTitle", label: "내신프로그램 제목", type: "text", wide: true, section: "내신프로그램", sectionId: "exam" },
+            { path: "high.exam", label: "내신프로그램 안내", type: "textarea", wide: true, section: "내신프로그램", sectionId: "exam" }
           ]
         },
         {
           id: "high-timetable",
           label: "시간표",
           fields: [
-            { path: "high.timetableEyebrow", label: "시간표 영문 라벨", type: "text" },
-            { path: "high.timetableTitle", label: "시간표 제목", type: "text", wide: true },
-            { path: "notices.timetableHigh", label: "시간표 안내", type: "textarea", wide: true },
-            { path: "notices.timetableNote", label: "시간표 참고", type: "textarea", wide: true }
+            { path: "high.timetableEyebrow", label: "시간표 영문 라벨", type: "text", section: "시간표", sectionId: "timetable" },
+            { path: "high.timetableTitle", label: "시간표 제목", type: "text", wide: true, section: "시간표", sectionId: "timetable" },
+            { path: "notices.timetableHigh", label: "시간표 안내", type: "textarea", wide: true, section: "시간표", sectionId: "timetable" },
+            { path: "notices.timetableNote", label: "시간표 참고", type: "textarea", wide: true, section: "시간표", sectionId: "timetable" }
           ]
         },
         {
           id: "high-care",
           label: "관리시스템",
           fields: [
-            { path: "high.careEyebrow", label: "관리 영문 라벨", type: "text" },
-            { path: "high.careTitle", label: "관리시스템 제목", type: "text", wide: true },
-            { path: "high.care", label: "관리시스템 안내", type: "textarea", wide: true }
+            { path: "high.careEyebrow", label: "관리 영문 라벨", type: "text", section: "관리시스템", sectionId: "care" },
+            { path: "high.careTitle", label: "관리시스템 제목", type: "text", wide: true, section: "관리시스템", sectionId: "care" },
+            { path: "high.care", label: "관리시스템 안내", type: "textarea", wide: true, section: "관리시스템", sectionId: "care" }
           ]
         }
       ]
@@ -318,65 +319,65 @@
           id: "edu",
           label: "교육정보",
           fields: [
-            { path: "information.pageTitle", label: "페이지 제목", type: "text", wide: true },
-            { path: "home.infoLead", label: "입시정보 페이지 안내", type: "textarea", wide: true },
-            { path: "information.eduEyebrow", label: "교육정보 영문 라벨", type: "text" },
-            { path: "information.eduTitle", label: "교육정보 제목", type: "text", wide: true },
-            { path: "notices.eduLead", label: "교육정보 안내", type: "textarea", wide: true },
-            { path: "notices.newsPage", label: "교육정보 게시 안내", type: "textarea", wide: true },
-            { path: "notices.news", label: "홈 교육정보 안내", type: "textarea", wide: true }
+            { path: "information.pageTitle", label: "페이지 제목", type: "text", wide: true, section: "교육정보", sectionId: "edu" },
+            { path: "home.infoLead", label: "입시정보 페이지 안내", type: "textarea", wide: true, section: "교육정보", sectionId: "edu" },
+            { path: "information.eduEyebrow", label: "교육정보 영문 라벨", type: "text", section: "교육정보", sectionId: "edu" },
+            { path: "information.eduTitle", label: "교육정보 제목", type: "text", wide: true, section: "교육정보", sectionId: "edu" },
+            { path: "notices.eduLead", label: "교육정보 안내", type: "textarea", wide: true, section: "교육정보", sectionId: "edu" },
+            { path: "notices.newsPage", label: "교육정보 게시 안내", type: "textarea", wide: true, section: "교육정보", sectionId: "edu" },
+            { path: "notices.news", label: "홈 교육정보 안내", type: "textarea", wide: true, section: "교육정보", sectionId: "edu" }
           ]
         },
         {
           id: "events",
           label: "설명회 소식",
           fields: [
-            { path: "information.eventEyebrow", label: "설명회 영문 라벨", type: "text" },
-            { path: "information.eventTitle", label: "설명회 제목", type: "text", wide: true },
-            { path: "notices.eventLead", label: "설명회 안내", type: "textarea", wide: true },
-            { path: "notices.eventPageTitle", label: "설명회 제목", type: "text", wide: true },
-            { path: "notices.eventPage", label: "설명회 본문", type: "textarea", wide: true },
-            { path: "notices.event", label: "홈 설명회 안내", type: "textarea", wide: true }
+            { path: "information.eventEyebrow", label: "설명회 영문 라벨", type: "text", section: "설명회 소식", sectionId: "events" },
+            { path: "information.eventTitle", label: "설명회 제목", type: "text", wide: true, section: "설명회 소식", sectionId: "events" },
+            { path: "notices.eventLead", label: "설명회 안내", type: "textarea", wide: true, section: "설명회 소식", sectionId: "events" },
+            { path: "notices.eventPageTitle", label: "설명회 제목", type: "text", wide: true, section: "설명회 소식", sectionId: "events" },
+            { path: "notices.eventPage", label: "설명회 본문", type: "textarea", wide: true, section: "설명회 소식", sectionId: "events" },
+            { path: "notices.event", label: "홈 설명회 안내", type: "textarea", wide: true, section: "설명회 소식", sectionId: "events" }
           ]
         },
         {
           id: "notices",
           label: "공지사항",
           fields: [
-            { path: "information.noticesTitle", label: "공지사항 제목", type: "text", wide: true },
-            { path: "notices.boardLead", label: "공지사항 안내", type: "textarea", wide: true },
-            { path: "notices.boardCat1", label: "홈 공지 1 분류", type: "text" },
-            { path: "notices.boardTitle1", label: "홈 공지 1 제목", type: "text", wide: true },
-            { path: "notices.boardMeta1", label: "홈 공지 1 날짜/상태", type: "text" },
-            { path: "notices.boardCat2", label: "홈 공지 2 분류", type: "text" },
-            { path: "notices.boardTitle2", label: "홈 공지 2 제목", type: "text", wide: true },
-            { path: "notices.boardMeta2", label: "홈 공지 2 날짜/상태", type: "text" },
-            { path: "notices.boardCat3", label: "홈 공지 3 분류", type: "text" },
-            { path: "notices.boardTitle3", label: "홈 공지 3 제목", type: "text", wide: true },
-            { path: "notices.boardMeta3", label: "홈 공지 3 날짜/상태", type: "text" },
-            { path: "notices.boardCat4", label: "홈 공지 4 분류", type: "text" },
-            { path: "notices.boardTitle4", label: "홈 공지 4 제목", type: "text", wide: true },
-            { path: "notices.boardMeta4", label: "홈 공지 4 날짜/상태", type: "text" }
+            { path: "information.noticesTitle", label: "공지사항 제목", type: "text", wide: true, section: "공지 공통", sectionId: "notices-head" },
+            { path: "notices.boardLead", label: "공지사항 안내", type: "textarea", wide: true, section: "공지 공통", sectionId: "notices-head" },
+            { path: "notices.boardCat1", label: "홈 공지 1 분류", type: "text", section: "공지 1", sectionId: "board1" },
+            { path: "notices.boardTitle1", label: "홈 공지 1 제목", type: "text", wide: true, section: "공지 1", sectionId: "board1" },
+            { path: "notices.boardMeta1", label: "홈 공지 1 날짜/상태", type: "text", section: "공지 1", sectionId: "board1" },
+            { path: "notices.boardCat2", label: "홈 공지 2 분류", type: "text", section: "공지 2", sectionId: "board2" },
+            { path: "notices.boardTitle2", label: "홈 공지 2 제목", type: "text", wide: true, section: "공지 2", sectionId: "board2" },
+            { path: "notices.boardMeta2", label: "홈 공지 2 날짜/상태", type: "text", section: "공지 2", sectionId: "board2" },
+            { path: "notices.boardCat3", label: "홈 공지 3 분류", type: "text", section: "공지 3", sectionId: "board3" },
+            { path: "notices.boardTitle3", label: "홈 공지 3 제목", type: "text", wide: true, section: "공지 3", sectionId: "board3" },
+            { path: "notices.boardMeta3", label: "홈 공지 3 날짜/상태", type: "text", section: "공지 3", sectionId: "board3" },
+            { path: "notices.boardCat4", label: "홈 공지 4 분류", type: "text", section: "공지 4", sectionId: "board4" },
+            { path: "notices.boardTitle4", label: "홈 공지 4 제목", type: "text", wide: true, section: "공지 4", sectionId: "board4" },
+            { path: "notices.boardMeta4", label: "홈 공지 4 날짜/상태", type: "text", section: "공지 4", sectionId: "board4" }
           ]
         },
         {
           id: "faq",
           label: "FAQ",
           fields: [
-            { path: "information.faqEyebrow", label: "FAQ 영문 라벨", type: "text" },
-            { path: "information.faqTitle", label: "FAQ 제목", type: "text", wide: true },
-            { path: "faq.q1", label: "질문 1", type: "text", wide: true },
-            { path: "faq.a1", label: "답변 1", type: "textarea", wide: true },
-            { path: "faq.q2", label: "질문 2", type: "text", wide: true },
-            { path: "faq.a2", label: "답변 2", type: "textarea", wide: true },
-            { path: "faq.q3", label: "질문 3", type: "text", wide: true },
-            { path: "faq.a3", label: "답변 3", type: "textarea", wide: true },
-            { path: "faq.q4", label: "질문 4", type: "text", wide: true },
-            { path: "faq.a4", label: "답변 4", type: "textarea", wide: true },
-            { path: "faq.q5", label: "질문 5", type: "text", wide: true },
-            { path: "faq.a5", label: "답변 5", type: "textarea", wide: true },
-            { path: "faq.q6", label: "질문 6", type: "text", wide: true },
-            { path: "faq.a6", label: "답변 6", type: "textarea", wide: true }
+            { path: "information.faqEyebrow", label: "FAQ 영문 라벨", type: "text", section: "FAQ 공통", sectionId: "faq-head" },
+            { path: "information.faqTitle", label: "FAQ 제목", type: "text", wide: true, section: "FAQ 공통", sectionId: "faq-head" },
+            { path: "faq.q1", label: "질문 1", type: "text", wide: true, section: "질문 1", sectionId: "faq1" },
+            { path: "faq.a1", label: "답변 1", type: "textarea", wide: true, section: "질문 1", sectionId: "faq1" },
+            { path: "faq.q2", label: "질문 2", type: "text", wide: true, section: "질문 2", sectionId: "faq2" },
+            { path: "faq.a2", label: "답변 2", type: "textarea", wide: true, section: "질문 2", sectionId: "faq2" },
+            { path: "faq.q3", label: "질문 3", type: "text", wide: true, section: "질문 3", sectionId: "faq3" },
+            { path: "faq.a3", label: "답변 3", type: "textarea", wide: true, section: "질문 3", sectionId: "faq3" },
+            { path: "faq.q4", label: "질문 4", type: "text", wide: true, section: "질문 4", sectionId: "faq4" },
+            { path: "faq.a4", label: "답변 4", type: "textarea", wide: true, section: "질문 4", sectionId: "faq4" },
+            { path: "faq.q5", label: "질문 5", type: "text", wide: true, section: "질문 5", sectionId: "faq5" },
+            { path: "faq.a5", label: "답변 5", type: "textarea", wide: true, section: "질문 5", sectionId: "faq5" },
+            { path: "faq.q6", label: "질문 6", type: "text", wide: true, section: "질문 6", sectionId: "faq6" },
+            { path: "faq.a6", label: "답변 6", type: "textarea", wide: true, section: "질문 6", sectionId: "faq6" }
           ]
         }
       ]
@@ -872,12 +873,15 @@
       return `<div class="admin-field admin-field--wide admin-banners-wrap" data-admin-banners>
         <div class="admin-banners-head">
           <div>
-            <label>${field.label}</label>
             <p class="admin-hint">홈 최상단 캐러셀입니다. 최소 1장, 최대 ${BANNER_MAX_COUNT}장. 추천 이미지: ${BANNER_SIZE_HINT}</p>
           </div>
-          <button type="button" class="admin-mini-btn" data-banner-add>배너 추가</button>
+          <div class="admin-banners-head-actions">
+            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-expand-all>배너 모두 펼치기</button>
+            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-collapse-all>배너 모두 접기</button>
+            <button type="button" class="admin-mini-btn" data-banner-add>배너 추가</button>
+          </div>
         </div>
-        <div class="admin-banners-list" data-banner-list></div>
+        <div class="admin-banners-list" data-banner-list data-acc-stack="banners"></div>
       </div>`;
     }
     if (field.path) {
@@ -945,7 +949,7 @@
       const subPanes = groups.map((group, groupIndex) => `
         <div class="admin-subpane${groupIndex === 0 ? " is-active" : ""}" data-admin-subpane="${group.id}">
           ${showSubs ? "" : `<h3 class="admin-group-title">${group.label}</h3>`}
-          <div class="admin-fields">${group.fields.map((field) => fieldMarkup(field, group.id)).join("")}</div>
+          ${renderGroupSections(group, true)}
         </div>
       `).join("");
       return `
@@ -1100,20 +1104,125 @@
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
+  // 접힘 상태는 탭을 바꿔도 유지되도록 세션에 둔다.
+  const readAccordionState = () => {
+    try {
+      const raw = sessionStorage.getItem(ACCORDION_STATE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  };
+
+  let accordionState = readAccordionState();
+
+  const persistAccordionState = () => {
+    try {
+      sessionStorage.setItem(ACCORDION_STATE_KEY, JSON.stringify(accordionState));
+    } catch (error) {
+      console.error("접힘 상태를 저장하지 못했습니다.", error);
+    }
+  };
+
+  const isAccordionOpen = (id, defaultOpen = false) => {
+    if (Object.prototype.hasOwnProperty.call(accordionState, id)) return !!accordionState[id];
+    return !!defaultOpen;
+  };
+
+  const setAccordionOpen = (id, open) => {
+    accordionState[id] = !!open;
+    persistAccordionState();
+  };
+
+  const applyAccordionDom = (root, open) => {
+    if (!root) return;
+    const btn = root.querySelector(":scope > .admin-acc-head .admin-acc-toggle");
+    const panel = root.querySelector(":scope > .admin-acc-panel");
+    const hint = btn && btn.querySelector(".admin-acc-hint");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (panel) panel.hidden = !open;
+    if (hint) hint.textContent = open ? "접기" : "펼치기";
+    root.classList.toggle("is-open", open);
+  };
+
+  const setAccordionDomOpen = (root, open) => {
+    if (!root) return;
+    const id = root.dataset.adminAcc;
+    if (id) setAccordionOpen(id, open);
+    applyAccordionDom(root, open);
+  };
+
+  const accordionItemMarkup = (id, title, bodyHtml, { defaultOpen = false, extraHead = "", titleHtml = "" } = {}) => {
+    const open = isAccordionOpen(id, defaultOpen);
+    const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, "-");
+    const panelId = `acc-panel-${safeId}`;
+    const btnId = `acc-btn-${safeId}`;
+    return `
+      <div class="admin-acc${open ? " is-open" : ""}" data-admin-acc="${escapeAttr(id)}">
+        <div class="admin-acc-head">
+          <button type="button" class="admin-acc-toggle" id="${btnId}" aria-expanded="${open ? "true" : "false"}" aria-controls="${panelId}">
+            <span class="admin-acc-title">${titleHtml || escapeHtml(title)}</span>
+            <span class="admin-acc-hint">${open ? "접기" : "펼치기"}</span>
+          </button>
+          ${extraHead}
+        </div>
+        <div class="admin-acc-panel" id="${panelId}" role="region" aria-labelledby="${btnId}" ${open ? "" : "hidden"}>
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+  };
+
+  const accordionToolbarMarkup = (scope) => `
+    <div class="admin-acc-toolbar" data-acc-scope="${escapeAttr(scope)}">
+      <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-acc-expand-all>모두 펼치기</button>
+      <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-acc-collapse-all>모두 접기</button>
+    </div>
+  `;
+
+  // 같은 sectionId끼리 묶어 접이식 단락을 만든다.
+  const groupFieldsBySection = (fields, groupId) => {
+    const sections = [];
+    let current = null;
+    (fields || []).forEach((field, index) => {
+      const sectionId = field.sectionId || `auto-${index}`;
+      const key = `${groupId}__${sectionId}`;
+      if (!current || current.key !== key) {
+        current = {
+          key,
+          id: key,
+          label: field.section || field.label || "편집 항목",
+          fields: []
+        };
+        sections.push(current);
+      }
+      current.fields.push(field);
+    });
+    return sections;
+  };
+
+  const renderGroupSections = (group, firstOpen = true) => {
+    const sections = groupFieldsBySection(group.fields, group.id);
+    const body = sections.map((section, index) => {
+      const fieldsHtml = section.fields.map((field) => fieldMarkup(field, group.id)).join("");
+      return accordionItemMarkup(
+        `sec:${section.id}`,
+        section.label,
+        `<div class="admin-fields">${fieldsHtml}</div>`,
+        { defaultOpen: firstOpen && index === 0 }
+      );
+    }).join("");
+    return `${accordionToolbarMarkup(group.id)}<div class="admin-acc-stack" data-acc-stack="${group.id}">${body}</div>`;
+  };
+
+
   const bannerCardMarkup = (banner, index, total) => {
     const isForm = banner.buttonMode === "form";
     const preview = pendingBannerImages[banner.id] || banner.image || "img/about.jpg";
     const storedImage = isDataImage(banner.image) ? "" : (banner.image || "img/about.jpg");
-    return `
-      <article class="admin-banner-card" data-banner-card data-banner-id="${escapeAttr(banner.id)}">
-        <div class="admin-banner-card-head">
-          <strong>배너 ${index + 1}</strong>
-          <div class="admin-banner-card-actions">
-            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-up ${index === 0 ? "disabled" : ""}>위로</button>
-            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-down ${index >= total - 1 ? "disabled" : ""}>아래로</button>
-            <button type="button" class="admin-mini-btn admin-mini-btn--danger" data-banner-remove ${total <= 1 ? "disabled" : ""}>삭제</button>
-          </div>
-        </div>
+    const body = `
         <div class="admin-fields">
           <div class="admin-field"><label>작은 제목(선택)</label><input data-banner-field="kicker" type="text" value="${escapeAttr(banner.kicker)}" /></div>
           <div class="admin-field admin-field--wide"><label>제목</label><textarea data-banner-field="title" rows="3">${escapeHtml(banner.title)}</textarea></div>
@@ -1144,7 +1253,20 @@
               </div>
             </div>
           </div>
-        </div>
+        </div>`;
+    const actions = `
+          <div class="admin-banner-card-actions">
+            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-up ${index === 0 ? "disabled" : ""}>위로</button>
+            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-down ${index >= total - 1 ? "disabled" : ""}>아래로</button>
+            <button type="button" class="admin-mini-btn admin-mini-btn--danger" data-banner-remove ${total <= 1 ? "disabled" : ""}>삭제</button>
+          </div>`;
+    // 배너는 기본으로 첫 장만 펼친다. 접힘 상태는 배너 id로 기억한다.
+    return `
+      <article class="admin-banner-card" data-banner-card data-banner-id="${escapeAttr(banner.id)}">
+        ${accordionItemMarkup(`banner:${banner.id}`, `배너 ${index + 1}`, body, {
+          defaultOpen: index === 0,
+          extraHead: actions
+        })}
       </article>
     `;
   };
@@ -1647,6 +1769,33 @@
           if (node !== input) node.value = input.value;
         });
       });
+
+      // 접이식 단락·배너 헤더 토글과 모두 펼치기/접기.
+      adminForm.addEventListener("click", (event) => {
+        const toggle = event.target.closest(".admin-acc-toggle");
+        if (toggle) {
+          event.preventDefault();
+          const root = toggle.closest("[data-admin-acc]");
+          if (!root) return;
+          const nextOpen = toggle.getAttribute("aria-expanded") !== "true";
+          setAccordionDomOpen(root, nextOpen);
+          return;
+        }
+
+        const expandBtn = event.target.closest("[data-acc-expand-all]");
+        const collapseBtn = event.target.closest("[data-acc-collapse-all]");
+        if (expandBtn || collapseBtn) {
+          const toolbar = (expandBtn || collapseBtn).closest("[data-acc-scope]");
+          const scope = toolbar && toolbar.dataset.accScope;
+          const stack = scope
+            ? adminForm.querySelector(`[data-acc-stack="${scope}"]`)
+            : null;
+          const roots = stack
+            ? [...stack.querySelectorAll("[data-admin-acc]")]
+            : [];
+          roots.forEach((root) => setAccordionDomOpen(root, !!expandBtn));
+        }
+      });
     }
 
     const file = $("#logoFile");
@@ -1681,6 +1830,14 @@
     const bannersWrap = $("[data-admin-banners]");
     if (bannersWrap) {
       bannersWrap.addEventListener("click", (event) => {
+        const expandAll = event.target.closest("[data-banner-expand-all]");
+        const collapseAll = event.target.closest("[data-banner-collapse-all]");
+        if (expandAll || collapseAll) {
+          bannersWrap.querySelectorAll("[data-admin-acc]").forEach((root) => {
+            setAccordionDomOpen(root, !!expandAll);
+          });
+          return;
+        }
         const addBtn = event.target.closest("[data-banner-add]");
         if (addBtn) {
           syncBannerDraftFromDom();
@@ -1688,7 +1845,10 @@
             showToast(`배너는 최대 ${BANNER_MAX_COUNT}장까지 넣을 수 있습니다.`);
             return;
           }
-          bannerDraft.push(blankBanner());
+          const fresh = blankBanner();
+          // 새로 추가한 배너는 바로 편집할 수 있게 펼친다.
+          setAccordionOpen(`banner:${fresh.id}`, true);
+          bannerDraft.push(fresh);
           renderBannerEditor();
           return;
         }

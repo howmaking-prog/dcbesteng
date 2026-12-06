@@ -515,6 +515,7 @@
   display: none;
 }
 
+/* 배너 카드 안 아코디언은 카드 톤을 이어받고, 헤더/본문만 살짝 나눈다. */
 .admin-banner-card > .admin-acc {
   border: 0;
   border-radius: 0;
@@ -542,13 +543,46 @@
 
 .admin-banners-list {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
+/* 히어로 배너 카드: 흰 패널보다 한 단계 진한 회색으로 블록 구분 */
 .admin-banner-card {
-  border: 1px solid var(--line);
+  border: 1px solid #d5dde8;
   border-radius: 16px;
-  background: #f8fafc;
+  background: #e8eef6;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(18, 40, 75, 0.04);
+}
+
+/* 짝수 배너는 아주 약하게 다른 회색 톤 */
+.admin-banner-card:nth-child(even) {
+  background: #e0e7f0;
+  border-color: #cfd8e4;
+}
+
+.admin-banner-card .admin-acc-head {
+  background: #dce5f0;
+  border-bottom: 1px solid #cfd8e4;
+  padding: 6px 10px 6px 6px;
+}
+
+.admin-banner-card:nth-child(even) .admin-acc-head {
+  background: #d4deea;
+}
+
+.admin-banner-card .admin-acc-panel {
+  background: #f3f6fa;
+  padding: 14px 14px 16px;
+}
+
+.admin-banner-card:nth-child(even) .admin-acc-panel {
+  background: #edf2f7;
+}
+
+.admin-banner-card .admin-acc-toggle:hover,
+.admin-banner-card .admin-acc-toggle:focus-visible {
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .admin-banner-card-actions {

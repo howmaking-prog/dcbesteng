@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updatedAt": 1796137710520,
+  "updatedAt": 1796567578903,
   "site": {
     "name": "대치베스트어학원",
     "phone": "02-556-3510",
@@ -154,21 +154,6 @@
         "title": "입시영어,\n전문성이 다릅니다.",
         "lead": "내신부터 수능까지, 독해와 문법의 깊이로 증명합니다."
       },
-      "aboutLead": "\"열심히 했는데 점수가 안 나온다\"는 말이 나오지 않도록, 수업·암기·시험·피드백을 하나의 흐름으로 묶었습니다.",
-      "roadmapTitle": "초등부터 고등까지, 한눈에 보는 입시로드맵",
-      "programsTitle": "초등부 · 중등부 · 고등부",
-      "programsLead": "부서를 누르면 정규프로그램 · 내신(클리닉) 프로그램 · 시간표 · 관리시스템을 자세히 볼 수 있습니다.",
-      "systemEyebrow": "Academy System",
-      "systemTitle": "전 부서 공통, 학생마다 직접 만드는 학습 자료",
-      "systemLead": "시중 교재가 아니라, 학생의 학교·단원·시험 범위에 맞춰 매번 새로 제작하는 자료로 수업합니다.",
-      "noticesTitle": "공지사항",
-      "infoEyebrow": "Admission Info",
-      "infoTitle": "입시정보",
-      "infoEduTitle": "교육정보",
-      "infoEventTitle": "설명회 소식",
-      "infoLead": "교육·입시 소식, 설명회 일정, 자주 묻는 질문을 한곳에 모았습니다.",
-      "ctaTitle": "입학테스트 · 상담 신청",
-      "ctaLead": "학년·학교를 알려 주시면 담임 선생님이 영업일 기준 1일 이내에 연락드립니다.",
       "banners": [
         {
           "id": "banner-1",
@@ -193,20 +178,23 @@
           "secondaryLabel": "",
           "secondaryHref": "",
           "image": "img/elementary.jpg"
-        },
-        {
-          "id": "banner-3",
-          "kicker": "고등부",
-          "title": "내신과 수능을\n함께 잡습니다",
-          "lead": "지문 종합 분석으로 내신 서술형을 잡고, 모의고사 단어장과 누적 성적표로 수능 등급을 끌어올립니다.",
-          "buttonLabel": "고등부 자세히 보기",
-          "buttonMode": "link",
-          "buttonHref": "high.html",
-          "secondaryLabel": "",
-          "secondaryHref": "",
-          "image": "img/high_school.jpg"
         }
-      ]
+      ],
+      "aboutLead": "\"열심히 했는데 점수가 안 나온다\"는 말이 나오지 않도록, 수업·암기·시험·피드백을 하나의 흐름으로 묶었습니다.",
+      "roadmapTitle": "초등부터 고등까지, 한눈에 보는 입시로드맵",
+      "programsTitle": "초등부 · 중등부 · 고등부",
+      "programsLead": "부서를 누르면 정규프로그램 · 내신(클리닉) 프로그램 · 시간표 · 관리시스템을 자세히 볼 수 있습니다.",
+      "systemEyebrow": "Academy System",
+      "systemTitle": "전 부서 공통, 학생마다 직접 만드는 학습 자료",
+      "systemLead": "시중 교재가 아니라, 학생의 학교·단원·시험 범위에 맞춰 매번 새로 제작하는 자료로 수업합니다.",
+      "noticesTitle": "공지사항",
+      "infoEyebrow": "Admission Info",
+      "infoTitle": "입시정보",
+      "infoEduTitle": "교육정보",
+      "infoEventTitle": "설명회 소식",
+      "infoLead": "교육·입시 소식, 설명회 일정, 자주 묻는 질문을 한곳에 모았습니다.",
+      "ctaTitle": "입학테스트 · 상담 신청",
+      "ctaLead": "학년·학교를 알려 주시면 담임 선생님이 영업일 기준 1일 이내에 연락드립니다."
     },
     "programs": {
       "elementary": "영어를 \"외우는 과목\"이 되기 전에, 읽고 쓰는 힘을 먼저 만듭니다. 중등 내신으로 자연스럽게 이어지는 기초 과정입니다.",
@@ -412,5 +400,5 @@
       "a6": "병행 가능 여부는 학생 일정과 내신 기간을 보고 상담에서 안내합니다. 일괄 규정을 이 페이지에 단정하지 않습니다."
     }
   },
-  "syncToken": "v1.LahncXXoophJHD/6e2hZ4K81/uDVILmmcpgg3Q3QxcEEr8ghrU2WbW+V9mzo4SZXElJVMVdawdGyJY/As6CfeyU/AYkC+jSlawCq7bFkmfUsnJAT"
+  "syncToken": "v1.G4lH9xwUdqetHFt6E6KBeh5Y9hWAniUfMmushaDvLdpCEkm8F34dYCmEMG+LU0ktvzMDQPtimFHa0qNrJ2o4ZdN83kWoL/ft9QySZWMRRMugB5lK"
 }

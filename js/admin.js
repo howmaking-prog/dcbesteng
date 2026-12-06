@@ -14,7 +14,7 @@
   const BANNER_DIR = "img/banners";
   const BANNER_API_BASE = "https://api.github.com/repos/howmaking-prog/dcbesteng/contents/img/banners";
   const TOKEN_CREATE_URL = "https://github.com/settings/tokens/new?scopes=public_repo&description=dcbesteng";
-  // home.css: 모바일 min-height 460, PC(≥1024) 620. cover 기준 여유를 둔 권장 크기.
+  // home.css: 모바일 min-height 240~340, PC(≥1024) 380~500. cover 기준 여유를 둔 권장 크기.
   const BANNER_SIZE_HINT = "PC 1920×800 · 모바일 1080×720 (cover 기준, JPG/PNG/WebP)";
   const BANNER_MAX_COUNT = 8;
   const ACCORDION_STATE_KEY = "dcbesteng_admin_accordion_v1";

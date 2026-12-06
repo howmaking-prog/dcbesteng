@@ -169,8 +169,13 @@
 
     // 배너가 1장이면 화살표·점·자동 슬라이드를 끈다.
     const isSingle = banners.length < 2;
+    // 작은제목이 하나라도 있으면 그 높이 기준으로 모든 슬라이드를 맞춘다.
+    const hasKicker = banners.some((item) => String(item.kicker || "").trim());
     const ui = root.querySelector(".banner-ui");
     root.classList.toggle("banner--single", isSingle);
+    root.classList.toggle("banner--multi", !isSingle);
+    root.classList.toggle("banner--has-kicker", hasKicker);
+    root.classList.toggle("banner--no-kicker", !hasKicker);
     if (ui) {
       ui.hidden = isSingle;
       ui.setAttribute("aria-hidden", isSingle ? "true" : "false");
@@ -219,6 +224,21 @@
     let index = 0;
     let timer = 0;
 
+    // 슬라이드마다 내용 높이를 재서, 전환 시 흔들림 없이 같은 높이를 쓴다.
+    const syncBannerHeight = () => {
+      viewport.style.minHeight = "";
+      let maxH = 0;
+      slides.forEach((slide) => {
+        const copy = slide.querySelector(".banner-copy");
+        if (!copy) return;
+        const style = getComputedStyle(slide);
+        const pad = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        maxH = Math.max(maxH, copy.getBoundingClientRect().height + pad);
+      });
+      const cssMin = parseFloat(getComputedStyle(viewport).minHeight) || 0;
+      viewport.style.minHeight = `${Math.ceil(Math.max(maxH, cssMin))}px`;
+    };
+
     const showBanner = (next) => {
       if (!slides.length) return;
       index = (next + slides.length) % slides.length;
@@ -266,7 +286,15 @@
         if (!root.contains(event.relatedTarget)) startBanner();
       }, { signal });
     }
+    window.addEventListener("resize", syncBannerHeight, { signal });
     showBanner(0);
+    syncBannerHeight();
+    // 폰트·이미지 로드 후에도 한 번 더 맞춰 잘림을 막는다.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!signal.aborted) syncBannerHeight();
+      }).catch(() => {});
+    }
     startBanner();
   };
 
@@ -460,7 +488,7 @@
 
   // 홈 화면에 저장한 앱이 온라인이면 최신 파일을 받고, 갱신되면 한 번 다시 연다.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=51").then((registration) => {
+    navigator.serviceWorker.register("sw.js?v=52").then((registration) => {
       registration.update();
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;

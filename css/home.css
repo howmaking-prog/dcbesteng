@@ -8,7 +8,8 @@
 
 .banner-viewport {
   position: relative;
-  min-height: 460px;
+  /* 실제 높이는 JS가 내용·모드에 맞춰 맞춘다. 아래는 바닥값. */
+  min-height: 280px;
 }
 
 .banner-slide {
@@ -16,7 +17,7 @@
   inset: 0;
   display: flex;
   align-items: center;
-  padding: 72px 0 88px;
+  padding: 40px 0 48px;
   background-color: #101824;
   background-image:
     linear-gradient(90deg, rgba(12, 27, 51, 0.78) 0%, rgba(12, 27, 51, 0.46) 58%, rgba(12, 27, 51, 0.28) 100%),
@@ -27,6 +28,42 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.55s ease;
+}
+
+/* 배너 1장·작은제목 없음: 화살표 영역까지 빼서 가장 컴팩트하게 */
+.banner--single.banner--no-kicker .banner-viewport {
+  min-height: 220px;
+}
+
+.banner--single.banner--no-kicker .banner-slide {
+  padding: 24px 0 28px;
+}
+
+/* 배너 1장이지만 작은제목이 있으면 그 줄만 여유를 둔다 */
+.banner--single.banner--has-kicker .banner-viewport {
+  min-height: 260px;
+}
+
+.banner--single.banner--has-kicker .banner-slide {
+  padding: 28px 0 32px;
+}
+
+/* 2장 이상·작은제목 없음: 하단 화살표·점 영역만 확보 */
+.banner--multi.banner--no-kicker .banner-viewport {
+  min-height: 300px;
+}
+
+.banner--multi.banner--no-kicker .banner-slide {
+  padding: 40px 0 68px;
+}
+
+/* 2장 이상·작은제목 있음: 모든 슬라이드가 같은 패딩·높이를 쓴다 */
+.banner--multi.banner--has-kicker .banner-viewport {
+  min-height: 340px;
+}
+
+.banner--multi.banner--has-kicker .banner-slide {
+  padding: 44px 0 72px;
 }
 
 .banner-slide.is-active {
@@ -836,6 +873,46 @@
   .grid--3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .banner-viewport {
+    min-height: 320px;
+  }
+
+  .banner-slide {
+    padding: 48px 0 56px;
+  }
+
+  .banner--single.banner--no-kicker .banner-viewport {
+    min-height: 260px;
+  }
+
+  .banner--single.banner--no-kicker .banner-slide {
+    padding: 32px 0 36px;
+  }
+
+  .banner--single.banner--has-kicker .banner-viewport {
+    min-height: 300px;
+  }
+
+  .banner--single.banner--has-kicker .banner-slide {
+    padding: 36px 0 40px;
+  }
+
+  .banner--multi.banner--no-kicker .banner-viewport {
+    min-height: 340px;
+  }
+
+  .banner--multi.banner--no-kicker .banner-slide {
+    padding: 48px 0 72px;
+  }
+
+  .banner--multi.banner--has-kicker .banner-viewport {
+    min-height: 380px;
+  }
+
+  .banner--multi.banner--has-kicker .banner-slide {
+    padding: 52px 0 76px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -844,7 +921,43 @@
   }
 
   .banner-viewport {
-    min-height: 620px;
+    min-height: 420px;
+  }
+
+  .banner-slide {
+    padding: 56px 0 64px;
+  }
+
+  .banner--single.banner--no-kicker .banner-viewport {
+    min-height: 340px;
+  }
+
+  .banner--single.banner--no-kicker .banner-slide {
+    padding: 40px 0 44px;
+  }
+
+  .banner--single.banner--has-kicker .banner-viewport {
+    min-height: 380px;
+  }
+
+  .banner--single.banner--has-kicker .banner-slide {
+    padding: 44px 0 48px;
+  }
+
+  .banner--multi.banner--no-kicker .banner-viewport {
+    min-height: 440px;
+  }
+
+  .banner--multi.banner--no-kicker .banner-slide {
+    padding: 56px 0 80px;
+  }
+
+  .banner--multi.banner--has-kicker .banner-viewport {
+    min-height: 500px;
+  }
+
+  .banner--multi.banner--has-kicker .banner-slide {
+    padding: 64px 0 88px;
   }
 
   .banner h1,

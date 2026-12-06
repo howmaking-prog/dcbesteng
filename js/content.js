@@ -6,6 +6,45 @@ window.CONTENT = {
       title: "입시영어,\n전문성이 다릅니다.",
       lead: "내신부터 수능까지, 독해와 문법의 깊이로 증명합니다."
     },
+    // 홈 최상단 캐러셀. Admin에서 개수·순서·이미지까지 고친다.
+    banners: [
+      {
+        id: "banner-1",
+        kicker: "",
+        title: "입시영어,\n전문성이 다릅니다.",
+        lead: "내신부터 수능까지, 독해와 문법의 깊이로 증명합니다.",
+        buttonLabel: "입학테스트 신청",
+        buttonMode: "form",
+        buttonHref: "test",
+        secondaryLabel: "부서별 프로그램 보기",
+        secondaryHref: "#programs",
+        image: "img/about.jpg"
+      },
+      {
+        id: "banner-2",
+        kicker: "초등부",
+        title: "읽고 쓰는 힘을\n먼저 만듭니다",
+        lead: "영어를 외우는 과목이 되기 전에, 리딩·어휘·기초 문법·영작으로 중등 내신까지 이어지는 기초를 만듭니다.",
+        buttonLabel: "초등부 자세히 보기",
+        buttonMode: "link",
+        buttonHref: "elementary.html",
+        secondaryLabel: "",
+        secondaryHref: "",
+        image: "img/elementary.jpg"
+      },
+      {
+        id: "banner-3",
+        kicker: "고등부",
+        title: "내신과 수능을\n함께 잡습니다",
+        lead: "지문 종합 분석으로 내신 서술형을 잡고, 모의고사 단어장과 누적 성적표로 수능 등급을 끌어올립니다.",
+        buttonLabel: "고등부 자세히 보기",
+        buttonMode: "link",
+        buttonHref: "high.html",
+        secondaryLabel: "",
+        secondaryHref: "",
+        image: "img/high_school.jpg"
+      }
+    ],
     aboutLead: "\"열심히 했는데 점수가 안 나온다\"는 말이 나오지 않도록, 수업·암기·시험·피드백을 하나의 흐름으로 묶었습니다.",
     roadmapTitle: "초등부터 고등까지, 한눈에 보는 입시로드맵",
     programsTitle: "초등부 · 중등부 · 고등부",

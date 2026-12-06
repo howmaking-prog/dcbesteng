@@ -104,10 +104,160 @@
     if (node) node.outerHTML = html;
   };
 
+  // 예전 저장본에 banners가 없으면 첫 히어로 문구로 한 장을 만든다.
+  const defaultBanners = () => {
+    const fromDefault = window.CONTENT_DEFAULT && window.CONTENT_DEFAULT.home
+      && Array.isArray(window.CONTENT_DEFAULT.home.banners)
+      ? window.CONTENT_DEFAULT.home.banners
+      : [];
+    if (fromDefault.length) return JSON.parse(JSON.stringify(fromDefault));
+    const hero = (window.CONTENT && window.CONTENT.home && window.CONTENT.home.hero) || {};
+    return [{
+      id: "banner-1",
+      kicker: "",
+      title: hero.title || "",
+      lead: hero.lead || "",
+      buttonLabel: "입학테스트 신청",
+      buttonMode: "form",
+      buttonHref: "test",
+      secondaryLabel: "부서별 프로그램 보기",
+      secondaryHref: "#programs",
+      image: "img/about.jpg"
+    }];
+  };
+
+  const normalizeBanners = (list) => {
+    const source = Array.isArray(list) && list.length ? list : defaultBanners();
+    return source.map((item, index) => ({
+      id: item.id || `banner-${index + 1}`,
+      kicker: item.kicker || "",
+      title: item.title || "",
+      lead: item.lead || "",
+      buttonLabel: item.buttonLabel || "",
+      buttonMode: item.buttonMode === "form" ? "form" : "link",
+      buttonHref: item.buttonHref || "",
+      secondaryLabel: item.secondaryLabel || "",
+      secondaryHref: item.secondaryHref || "",
+      image: item.image || "img/about.jpg"
+    }));
+  };
+
+  const cssUrl = (value) => {
+    const raw = String(value || "").trim() || "img/about.jpg";
+    return `url("${raw.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}")`;
+  };
+
+  let bannerController = null;
+
+  // 홈 배너를 content.home.banners로 다시 그린다.
+  const renderHomeBanners = () => {
+    const root = document.querySelector("[data-banner]");
+    const viewport = document.querySelector("[data-banner-viewport]");
+    const dotsWrap = document.querySelector("[data-banner-dots]");
+    if (!root || !viewport || !dotsWrap || !window.CONTENT) return;
+
+    if (bannerController) bannerController.abort();
+    bannerController = new AbortController();
+    const { signal } = bannerController;
+
+    const site = siteOf();
+    const banners = normalizeBanners(window.CONTENT.home && window.CONTENT.home.banners);
+    window.CONTENT.home.banners = banners;
+    if (!window.CONTENT.home.hero) window.CONTENT.home.hero = {};
+    window.CONTENT.home.hero.title = banners[0].title;
+    window.CONTENT.home.hero.lead = banners[0].lead;
+
+    viewport.innerHTML = banners.map((banner, index) => {
+      const titleTag = index === 0 ? "h1" : "p";
+      const titleClass = index === 0 ? "" : ' class="banner-title"';
+      const kicker = banner.kicker
+        ? `<p class="banner-kicker">${esc(banner.kicker)}</p>`
+        : "";
+      const primary = banner.buttonLabel
+        ? (banner.buttonMode === "form"
+          ? `<a class="btn btn--light" data-form="${esc(banner.buttonHref || "test")}" href="${esc(site.formBase)}">${esc(banner.buttonLabel)}</a>`
+          : `<a class="btn btn--light" href="${esc(banner.buttonHref || "#")}">${esc(banner.buttonLabel)}</a>`)
+        : "";
+      const secondary = banner.secondaryLabel
+        ? `<a class="btn btn--line-light" href="${esc(banner.secondaryHref || "#")}">${esc(banner.secondaryLabel)}</a>`
+        : "";
+      const actions = primary && secondary
+        ? `<div class="btn-row">${primary}${secondary}</div>`
+        : (primary || secondary);
+      return `
+        <article class="banner-slide${index === 0 ? " is-active" : ""}" data-banner-slide${index === 0 ? "" : ' aria-hidden="true"'} style="--banner-image: ${cssUrl(banner.image)}">
+          <div class="container banner-copy">
+            ${kicker}
+            <${titleTag}${titleClass} style="white-space: pre-line">${esc(banner.title)}</${titleTag}>
+            <p class="banner-lead" style="white-space: pre-line">${esc(banner.lead)}</p>
+            ${actions}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    dotsWrap.innerHTML = banners.map((_, index) => `
+      <button class="${index === 0 ? "is-active" : ""}" type="button" data-banner-dot aria-label="${index + 1}번 배너" aria-selected="${index === 0 ? "true" : "false"}"></button>
+    `).join("");
+
+    const slides = [...viewport.querySelectorAll("[data-banner-slide]")];
+    const dots = [...dotsWrap.querySelectorAll("[data-banner-dot]")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let index = 0;
+    let timer = 0;
+
+    const showBanner = (next) => {
+      if (!slides.length) return;
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === index;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+        slide.toggleAttribute("inert", !active);
+      });
+      dots.forEach((dot, dotIndex) => {
+        const active = dotIndex === index;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    };
+
+    const startBanner = () => {
+      clearInterval(timer);
+      if (reducedMotion || slides.length < 2) return;
+      timer = setInterval(() => showBanner(index + 1), 5500);
+    };
+
+    const moveBanner = (step) => {
+      showBanner(index + step);
+      startBanner();
+    };
+
+    const prev = root.querySelector("[data-banner-prev]");
+    const next = root.querySelector("[data-banner-next]");
+    if (prev) prev.addEventListener("click", () => moveBanner(-1), { signal });
+    if (next) next.addEventListener("click", () => moveBanner(1), { signal });
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener("click", () => {
+        showBanner(dotIndex);
+        startBanner();
+      }, { signal });
+    });
+    root.addEventListener("mouseenter", () => clearInterval(timer), { signal });
+    root.addEventListener("mouseleave", startBanner, { signal });
+    root.addEventListener("focusin", () => clearInterval(timer), { signal });
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget)) startBanner();
+    }, { signal });
+    showBanner(0);
+    startBanner();
+  };
+
   // Admin 저장 후 같은 페이지에 바로 반영한다.
   const applySiteContent = () => {
     const site = siteOf();
     const readPath = (root, path) => path.split(".").reduce((acc, key) => (acc == null ? acc : acc[key]), root);
+    renderHomeBanners();
     if (window.CONTENT) {
       document.querySelectorAll("[data-c]").forEach((node) => {
         const value = readPath(window.CONTENT, node.dataset.c);
@@ -229,58 +379,7 @@
     window.addEventListener("hashchange", mark);
   }
 
-  // 첫화면 배너를 일정 간격으로 넘긴다. 움직임 줄이기를 켠 경우에는 멈추고 버튼으로만 바꾼다.
-  const banner = document.querySelector("[data-banner]");
-  if (banner) {
-    const slides = [...banner.querySelectorAll("[data-banner-slide]")];
-    const dots = [...banner.querySelectorAll("[data-banner-dot]")];
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let index = 0;
-    let timer = 0;
-
-    const showBanner = (next) => {
-      index = (next + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const active = slideIndex === index;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", active ? "false" : "true");
-        slide.toggleAttribute("inert", !active);
-      });
-      dots.forEach((dot, dotIndex) => {
-        const active = dotIndex === index;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", active ? "true" : "false");
-      });
-    };
-
-    const startBanner = () => {
-      clearInterval(timer);
-      if (reducedMotion || slides.length < 2) return;
-      timer = setInterval(() => showBanner(index + 1), 5500);
-    };
-
-    const moveBanner = (step) => {
-      showBanner(index + step);
-      startBanner();
-    };
-
-    banner.querySelector("[data-banner-prev]").addEventListener("click", () => moveBanner(-1));
-    banner.querySelector("[data-banner-next]").addEventListener("click", () => moveBanner(1));
-    dots.forEach((dot, dotIndex) => {
-      dot.addEventListener("click", () => {
-        showBanner(dotIndex);
-        startBanner();
-      });
-    });
-    banner.addEventListener("mouseenter", () => clearInterval(timer));
-    banner.addEventListener("mouseleave", startBanner);
-    banner.addEventListener("focusin", () => clearInterval(timer));
-    banner.addEventListener("focusout", (event) => {
-      if (!banner.contains(event.relatedTarget)) startBanner();
-    });
-    showBanner(0);
-    startBanner();
-  }
+  // 배너는 applySiteContent → renderHomeBanners에서 그리고 넘긴다.
 
   // 공지 게시판. 분류와 검색어에 맞는 글만 표에 그린다.
   const board = document.querySelector("[data-board]");
@@ -344,7 +443,7 @@
 
   // 홈 화면에 저장한 앱이 온라인이면 최신 파일을 받고, 갱신되면 한 번 다시 연다.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=47").then((registration) => {
+    navigator.serviceWorker.register("sw.js?v=48").then((registration) => {
       registration.update();
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;

@@ -11,7 +11,12 @@
   const REPO_API_URL = "https://api.github.com/repos/howmaking-prog/dcbesteng/contents/data/site.json";
   const LOGO_FILE_PATH = "img/logo-custom.png";
   const LOGO_API_URL = "https://api.github.com/repos/howmaking-prog/dcbesteng/contents/img/logo-custom.png";
+  const BANNER_DIR = "img/banners";
+  const BANNER_API_BASE = "https://api.github.com/repos/howmaking-prog/dcbesteng/contents/img/banners";
   const TOKEN_CREATE_URL = "https://github.com/settings/tokens/new?scopes=public_repo&description=dcbesteng";
+  // home.css: 모바일 min-height 460, PC(≥1024) 620. cover 기준 여유를 둔 권장 크기.
+  const BANNER_SIZE_HINT = "PC 1920×800 · 모바일 1080×720 (cover 기준, JPG/PNG/WebP)";
+  const BANNER_MAX_COUNT = 8;
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -28,8 +33,7 @@
           id: "home-main",
           label: "홈 화면",
           fields: [
-            { path: "home.hero.title", label: "히어로 제목", type: "textarea", wide: true },
-            { path: "home.hero.lead", label: "히어로 안내", type: "textarea", wide: true },
+            { type: "banners", label: "히어로 배너" },
             { path: "home.programsTitle", label: "부서 소개 제목", type: "text", wide: true },
             { path: "home.programsLead", label: "부서 소개 안내", type: "textarea", wide: true },
             { path: "programs.elementary", label: "초등부 카드 설명", type: "textarea", wide: true },
@@ -420,6 +424,8 @@
 
   let adminUnlocked = false;
   let pendingLogoImage = null;
+  let pendingBannerImages = {};
+  let bannerDraft = [];
   let editStamp = { updatedAt: 0, site: null, content: null };
   let memory = { v: 1, updatedAt: 0, site: null, content: null, syncToken: "" };
 
@@ -632,7 +638,11 @@
   };
 
   const currentSite = () => mergeDeep(defaults().site, memory.site || {});
-  const currentContent = () => mergeDeep(defaults().content, memory.content || {});
+  const currentContent = () => {
+    const content = mergeDeep(defaults().content, memory.content || {});
+    ensureBannerList(content);
+    return content;
+  };
 
   const attachSiteHelpers = (site) => {
     site.phoneTel = phoneTel(site.phone);
@@ -797,9 +807,79 @@
     }
   };
 
+  const defaultBannerList = () => {
+    const fromDefault = defaults().content.home && defaults().content.home.banners;
+    if (Array.isArray(fromDefault) && fromDefault.length) return deepClone(fromDefault);
+    const hero = (defaults().content.home && defaults().content.home.hero) || {};
+    return [{
+      id: "banner-1",
+      kicker: "",
+      title: hero.title || "",
+      lead: hero.lead || "",
+      buttonLabel: "입학테스트 신청",
+      buttonMode: "form",
+      buttonHref: "test",
+      secondaryLabel: "부서별 프로그램 보기",
+      secondaryHref: "#programs",
+      image: "img/about.jpg"
+    }];
+  };
+
+  const normalizeBannerItem = (item, index) => ({
+    id: (item && item.id) || `banner-${index + 1}`,
+    kicker: (item && item.kicker) || "",
+    title: (item && item.title) || "",
+    lead: (item && item.lead) || "",
+    buttonLabel: (item && item.buttonLabel) || "",
+    buttonMode: item && item.buttonMode === "form" ? "form" : "link",
+    buttonHref: (item && item.buttonHref) || "",
+    secondaryLabel: (item && item.secondaryLabel) || "",
+    secondaryHref: (item && item.secondaryHref) || "",
+    image: (item && item.image) || "img/about.jpg"
+  });
+
+  const ensureBannerList = (content) => {
+    if (!content.home) content.home = {};
+    const list = Array.isArray(content.home.banners) && content.home.banners.length
+      ? content.home.banners
+      : defaultBannerList();
+    content.home.banners = list.map(normalizeBannerItem);
+    if (!content.home.hero) content.home.hero = {};
+    content.home.hero.title = content.home.banners[0].title;
+    content.home.hero.lead = content.home.banners[0].lead;
+    return content.home.banners;
+  };
+
+  const newBannerId = () => `banner-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+
+  const blankBanner = () => ({
+    id: newBannerId(),
+    kicker: "",
+    title: "새 배너 제목",
+    lead: "배너 안내 문구를 입력해 주세요.",
+    buttonLabel: "자세히 보기",
+    buttonMode: "link",
+    buttonHref: "#programs",
+    secondaryLabel: "",
+    secondaryHref: "",
+    image: "img/about.jpg"
+  });
+
   // 같은 문구 경로가 여러 탭에 있어도 이름이 겹치지 않게 칸을 만든다.
   const fieldMarkup = (field, groupId = "site") => {
     const wide = field.wide ? " admin-field--wide" : "";
+    if (field.type === "banners") {
+      return `<div class="admin-field admin-field--wide admin-banners-wrap" data-admin-banners>
+        <div class="admin-banners-head">
+          <div>
+            <label>${field.label}</label>
+            <p class="admin-hint">홈 최상단 캐러셀입니다. 최소 1장, 최대 ${BANNER_MAX_COUNT}장. 추천 이미지: ${BANNER_SIZE_HINT}</p>
+          </div>
+          <button type="button" class="admin-mini-btn" data-banner-add>배너 추가</button>
+        </div>
+        <div class="admin-banners-list" data-banner-list></div>
+      </div>`;
+    }
     if (field.path) {
       const name = `c__${groupId}__${field.path.replace(/\./g, "_")}`;
       if (field.type === "textarea") {
@@ -983,11 +1063,106 @@
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
   };
 
+  const syncBannerDraftFromDom = () => {
+    const list = $("[data-banner-list]");
+    if (!list) return bannerDraft;
+    const cards = [...list.querySelectorAll("[data-banner-card]")];
+    bannerDraft = cards.map((card, index) => {
+      const id = card.dataset.bannerId || newBannerId();
+      const mode = String(card.querySelector("[data-banner-field=\"buttonMode\"]")?.value || "link");
+      const prev = bannerDraft.find((item) => item.id === id);
+      const image = pendingBannerImages[id]
+        || String(card.querySelector("[data-banner-field=\"image\"]")?.value || "").trim()
+        || (prev && prev.image)
+        || "img/about.jpg";
+      return normalizeBannerItem({
+        id,
+        kicker: card.querySelector("[data-banner-field=\"kicker\"]")?.value,
+        title: card.querySelector("[data-banner-field=\"title\"]")?.value,
+        lead: card.querySelector("[data-banner-field=\"lead\"]")?.value,
+        buttonLabel: card.querySelector("[data-banner-field=\"buttonLabel\"]")?.value,
+        buttonMode: mode,
+        buttonHref: card.querySelector("[data-banner-field=\"buttonHref\"]")?.value,
+        secondaryLabel: card.querySelector("[data-banner-field=\"secondaryLabel\"]")?.value,
+        secondaryHref: card.querySelector("[data-banner-field=\"secondaryHref\"]")?.value,
+        image
+      }, index);
+    });
+    return bannerDraft;
+  };
+
+  const escapeAttr = (value) => String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+  const escapeHtml = (value) => String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  const bannerCardMarkup = (banner, index, total) => {
+    const isForm = banner.buttonMode === "form";
+    const preview = pendingBannerImages[banner.id] || banner.image || "img/about.jpg";
+    const storedImage = isDataImage(banner.image) ? "" : (banner.image || "img/about.jpg");
+    return `
+      <article class="admin-banner-card" data-banner-card data-banner-id="${escapeAttr(banner.id)}">
+        <div class="admin-banner-card-head">
+          <strong>배너 ${index + 1}</strong>
+          <div class="admin-banner-card-actions">
+            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-up ${index === 0 ? "disabled" : ""}>위로</button>
+            <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-down ${index >= total - 1 ? "disabled" : ""}>아래로</button>
+            <button type="button" class="admin-mini-btn admin-mini-btn--danger" data-banner-remove ${total <= 1 ? "disabled" : ""}>삭제</button>
+          </div>
+        </div>
+        <div class="admin-fields">
+          <div class="admin-field"><label>작은 제목(선택)</label><input data-banner-field="kicker" type="text" value="${escapeAttr(banner.kicker)}" /></div>
+          <div class="admin-field admin-field--wide"><label>제목</label><textarea data-banner-field="title" rows="3">${escapeHtml(banner.title)}</textarea></div>
+          <div class="admin-field admin-field--wide"><label>안내 문구</label><textarea data-banner-field="lead" rows="3">${escapeHtml(banner.lead)}</textarea></div>
+          <div class="admin-field"><label>버튼 글자</label><input data-banner-field="buttonLabel" type="text" value="${escapeAttr(banner.buttonLabel)}" /></div>
+          <div class="admin-field">
+            <label>버튼 종류</label>
+            <select data-banner-field="buttonMode">
+              <option value="link"${isForm ? "" : " selected"}>링크</option>
+              <option value="form"${isForm ? " selected" : ""}>입학테스트 폼</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--wide">
+            <label>버튼 주소 <span class="hint">링크면 페이지/URL, 폼이면 test 등 의도 키</span></label>
+            <input data-banner-field="buttonHref" type="text" value="${escapeAttr(banner.buttonHref)}" />
+          </div>
+          <div class="admin-field"><label>보조 버튼 글자</label><input data-banner-field="secondaryLabel" type="text" value="${escapeAttr(banner.secondaryLabel)}" /></div>
+          <div class="admin-field"><label>보조 버튼 주소</label><input data-banner-field="secondaryHref" type="text" value="${escapeAttr(banner.secondaryHref)}" /></div>
+          <div class="admin-field admin-field--wide">
+            <label>배너 이미지</label>
+            <p class="admin-hint">추천 크기: ${BANNER_SIZE_HINT}. 올리면 가로 최대 1920px로 줄여 JPG로 압축합니다.</p>
+            <div class="admin-banner-image-row">
+              <img data-banner-preview src="${escapeAttr(preview)}" alt="배너 ${index + 1} 미리보기" />
+              <div class="admin-banner-image-controls">
+                <input data-banner-file type="file" accept="image/*" />
+                <input data-banner-field="image" type="hidden" value="${escapeAttr(storedImage)}" />
+                <button type="button" class="admin-mini-btn admin-mini-btn--ghost" data-banner-image-reset>기본 이미지</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const renderBannerEditor = () => {
+    const list = $("[data-banner-list]");
+    if (!list) return;
+    const items = bannerDraft.map(normalizeBannerItem);
+    bannerDraft = items;
+    list.innerHTML = items.map((banner, index) => bannerCardMarkup(banner, index, items.length)).join("");
+  };
+
   const fillAdminForm = () => {
     const form = $("#adminForm");
     if (!form) return;
     const site = currentSite();
-    const content = currentContent();
+    const content = deepClone(currentContent());
+    ensureBannerList(content);
     SITE_FIELDS.forEach((field) => {
       const input = form.elements[field.key];
       if (input) input.value = site[field.key] == null ? "" : String(site[field.key]);
@@ -1001,6 +1176,13 @@
       input.value = value == null ? "" : String(value);
     });
     pendingLogoImage = null;
+    pendingBannerImages = {};
+    bannerDraft = deepClone(content.home.banners);
+    // 기기 저장본의 data URL 이미지는 숨은 칸에 넣지 않으므로 pending으로 유지한다.
+    bannerDraft.forEach((banner) => {
+      if (isDataImage(banner.image)) pendingBannerImages[banner.id] = banner.image;
+    });
+    renderBannerEditor();
     const preview = $("#logoPreview");
     if (preview) preview.src = site.logo || "img/logo-custom.png";
     const file = $("#logoFile");
@@ -1030,6 +1212,16 @@
       writePath(content, input.dataset.contentPath, String(input.value || "").trim());
     });
     if (pendingLogoImage !== null) site.logo = pendingLogoImage;
+    const banners = syncBannerDraftFromDom().map((banner) => {
+      const next = { ...banner };
+      if (pendingBannerImages[banner.id]) next.image = pendingBannerImages[banner.id];
+      return next;
+    });
+    if (!content.home) content.home = {};
+    content.home.banners = banners.length ? banners : defaultBannerList();
+    if (!content.home.hero) content.home.hero = {};
+    content.home.hero.title = content.home.banners[0].title;
+    content.home.hero.lead = content.home.banners[0].lead;
     return { site, content };
   };
 
@@ -1037,6 +1229,7 @@
     const form = $("#adminForm");
     if (!form || !editStamp.site || !editStamp.content) return false;
     if (pendingLogoImage !== null) return true;
+    if (Object.keys(pendingBannerImages).length) return true;
     const tokenField = form.elements.githubToken;
     if (tokenField && String(tokenField.value || "").trim()) return true;
     if (["currentPass", "newPass", "newPassAgain"].some((name) => form.elements[name] && String(form.elements[name].value || "").trim())) {
@@ -1057,6 +1250,9 @@
       const saved = readPath(editStamp.content, input.dataset.contentPath);
       if (String(input.value).trim() !== String(saved == null ? "" : saved).trim()) return true;
     }
+    const currentBanners = syncBannerDraftFromDom();
+    const savedBanners = ensureBannerList(deepClone(editStamp.content));
+    if (JSON.stringify(currentBanners) !== JSON.stringify(savedBanners)) return true;
     return false;
   };
 
@@ -1161,11 +1357,66 @@
     }
   });
 
+  // 배너 이미지는 가로 1920 이하 JPG로 줄여 용량을 낮춘다.
+  const readBannerFile = (file) => new Promise((resolve, reject) => {
+    try {
+      if (!file || !file.type.startsWith("image/")) {
+        reject(new Error("이미지 파일만 올릴 수 있습니다."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const maxW = 1920;
+          const maxH = 1200;
+          const scale = Math.min(1, maxW / image.width, maxH / image.height);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#101824";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          let quality = 0.82;
+          let dataUrl = canvas.toDataURL("image/jpeg", quality);
+          // localStorage·GitHub 부담을 줄이기 위해 대략 450KB 아래로 맞춘다.
+          while (dataUrl.length > 600000 && quality > 0.55) {
+            quality -= 0.08;
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          resolve(dataUrl);
+        };
+        image.onerror = () => reject(new Error("이미지를 읽지 못했습니다."));
+        image.src = String(reader.result);
+      };
+      reader.onerror = () => reject(new Error("파일을 읽지 못했습니다."));
+      reader.readAsDataURL(file);
+    } catch (error) {
+      reject(error);
+    }
+  });
+
   const stripLogoDataUrl = (site) => {
     const next = { ...site };
     if (!isDataImage(next.logo)) return next;
     const prev = memory.site && memory.site.logo;
     next.logo = prev && !isDataImage(prev) ? prev : (defaults().site.logo || "img/logo-custom.png");
+    return next;
+  };
+
+  const stripBannerDataUrls = (content) => {
+    const next = deepClone(content);
+    if (!next.home || !Array.isArray(next.home.banners)) return next;
+    const prevList = memory.content && Array.isArray(memory.content.home?.banners)
+      ? memory.content.home.banners
+      : defaultBannerList();
+    next.home.banners = next.home.banners.map((banner, index) => {
+      if (!isDataImage(banner.image)) return banner;
+      const prev = prevList[index];
+      const fallback = prev && !isDataImage(prev.image) ? prev.image : "img/about.jpg";
+      return { ...banner, image: fallback };
+    });
     return next;
   };
 
@@ -1178,6 +1429,46 @@
     if (!ok) throw new Error("logo");
     next.logo = `${LOGO_FILE_PATH}?v=${Date.now()}`;
     return next;
+  };
+
+  const uploadBannersIfNeeded = async (content, token) => {
+    const next = deepClone(content);
+    if (!next.home || !Array.isArray(next.home.banners)) return { content: next, failed: false };
+    let failed = false;
+    const uploaded = [];
+    for (let index = 0; index < next.home.banners.length; index += 1) {
+      const banner = next.home.banners[index];
+      if (!isDataImage(banner.image)) {
+        uploaded.push(banner);
+        continue;
+      }
+      const raw = String(banner.image).split(",")[1];
+      if (!raw) {
+        failed = true;
+        uploaded.push({ ...banner, image: "img/about.jpg" });
+        continue;
+      }
+      const safeId = String(banner.id || `banner-${index + 1}`).replace(/[^a-zA-Z0-9_-]/g, "");
+      const filePath = `${BANNER_DIR}/${safeId || `banner-${index + 1}`}.jpg`;
+      const apiUrl = `${BANNER_API_BASE}/${safeId || `banner-${index + 1}`}.jpg`;
+      const ok = await putGithubContents(apiUrl, raw, `히어로 배너 이미지를 저장합니다. (${index + 1})`, token);
+      if (!ok) {
+        failed = true;
+        const prev = memory.content && memory.content.home && memory.content.home.banners
+          && memory.content.home.banners[index];
+        uploaded.push({
+          ...banner,
+          image: prev && !isDataImage(prev.image) ? prev.image : "img/about.jpg"
+        });
+        continue;
+      }
+      uploaded.push({ ...banner, image: `${filePath}?v=${Date.now()}` });
+    }
+    next.home.banners = uploaded;
+    if (!next.home.hero) next.home.hero = {};
+    next.home.hero.title = uploaded[0].title;
+    next.home.hero.lead = uploaded[0].lead;
+    return { content: next, failed };
   };
 
   const rememberTokenFromForm = () => {
@@ -1386,6 +1677,80 @@
       });
     }
 
+    // 히어로 배너 추가·삭제·순서·이미지 업로드.
+    const bannersWrap = $("[data-admin-banners]");
+    if (bannersWrap) {
+      bannersWrap.addEventListener("click", (event) => {
+        const addBtn = event.target.closest("[data-banner-add]");
+        if (addBtn) {
+          syncBannerDraftFromDom();
+          if (bannerDraft.length >= BANNER_MAX_COUNT) {
+            showToast(`배너는 최대 ${BANNER_MAX_COUNT}장까지 넣을 수 있습니다.`);
+            return;
+          }
+          bannerDraft.push(blankBanner());
+          renderBannerEditor();
+          return;
+        }
+        const card = event.target.closest("[data-banner-card]");
+        if (!card) return;
+        const id = card.dataset.bannerId;
+        syncBannerDraftFromDom();
+        const index = bannerDraft.findIndex((item) => item.id === id);
+        if (index < 0) return;
+        if (event.target.closest("[data-banner-remove]")) {
+          if (bannerDraft.length <= 1) {
+            showToast("배너는 최소 1장은 남겨 주세요.");
+            return;
+          }
+          bannerDraft.splice(index, 1);
+          delete pendingBannerImages[id];
+          renderBannerEditor();
+          return;
+        }
+        if (event.target.closest("[data-banner-up]") && index > 0) {
+          const [item] = bannerDraft.splice(index, 1);
+          bannerDraft.splice(index - 1, 0, item);
+          renderBannerEditor();
+          return;
+        }
+        if (event.target.closest("[data-banner-down]") && index < bannerDraft.length - 1) {
+          const [item] = bannerDraft.splice(index, 1);
+          bannerDraft.splice(index + 1, 0, item);
+          renderBannerEditor();
+          return;
+        }
+        if (event.target.closest("[data-banner-image-reset]")) {
+          const fallback = defaultBannerList()[Math.min(index, defaultBannerList().length - 1)]?.image || "img/about.jpg";
+          delete pendingBannerImages[id];
+          bannerDraft[index].image = fallback;
+          renderBannerEditor();
+        }
+      });
+      bannersWrap.addEventListener("change", (event) => {
+        const input = event.target.closest("[data-banner-file]");
+        if (!input) return;
+        const card = input.closest("[data-banner-card]");
+        if (!card) return;
+        const id = card.dataset.bannerId;
+        const picked = input.files && input.files[0];
+        if (!picked) return;
+        readBannerFile(picked)
+          .then((dataUrl) => {
+            pendingBannerImages[id] = dataUrl;
+            const previewNode = card.querySelector("[data-banner-preview]");
+            if (previewNode) previewNode.src = dataUrl;
+            const hidden = card.querySelector("[data-banner-field=\"image\"]");
+            if (hidden) hidden.value = dataUrl;
+            showToast("배너 이미지를 올렸습니다. 저장을 누르면 반영됩니다.");
+          })
+          .catch((error) => {
+            console.error("배너 이미지를 읽는 중 문제가 발생했습니다.", error);
+            showToast(error.message || "배너 이미지를 올리지 못했습니다.");
+          });
+      });
+    }
+
     if (saveBtn) {
       saveBtn.addEventListener("click", async () => {
         rememberTokenFromForm();
@@ -1394,6 +1759,11 @@
         if (!data.site.name) {
           setAdminStatus("학원 이름은 반드시 입력해 주세요.", "error");
           showToast("학원 이름은 반드시 입력해 주세요.");
+          return;
+        }
+        if (!data.content.home.banners || !data.content.home.banners.length) {
+          setAdminStatus("히어로 배너는 최소 1장이 필요합니다.", "error");
+          showToast("히어로 배너는 최소 1장이 필요합니다.");
           return;
         }
         saveBtn.disabled = true;
@@ -1418,6 +1788,7 @@
             content: deepClone(currentContent())
           };
           pendingLogoImage = null;
+          pendingBannerImages = {};
           const token = getToken();
           if (!token) {
             closeAdmin({ force: true });
@@ -1426,7 +1797,9 @@
           }
 
           let siteForRemote = data.site;
+          let contentForRemote = data.content;
           let logoFailed = false;
+          let bannerFailed = false;
           try {
             siteForRemote = await uploadLogoIfNeeded(data.site, token);
           } catch (error) {
@@ -1436,11 +1809,21 @@
           }
           if (isDataImage(siteForRemote.logo)) siteForRemote = stripLogoDataUrl(siteForRemote);
 
+          try {
+            const uploaded = await uploadBannersIfNeeded(data.content, token);
+            contentForRemote = uploaded.content;
+            bannerFailed = uploaded.failed;
+          } catch (error) {
+            console.error("배너 이미지를 올리지 못했습니다.", error);
+            contentForRemote = stripBannerDataUrls(data.content);
+            bannerFailed = true;
+          }
+
           const payload = {
             v: 1,
             updatedAt: Date.now(),
             site: siteForRemote,
-            content: data.content,
+            content: contentForRemote,
             syncToken: memory.syncToken || ""
           };
           try {
@@ -1450,9 +1833,9 @@
           }
           const synced = await pushRemotePayload(payload);
           applyToGlobals();
-          if (synced && logoFailed) {
+          if (synced && (logoFailed || bannerFailed)) {
             closeAdmin({ force: true });
-            showToast("글은 저장했습니다. 로고 파일은 올리지 못했습니다. 토큰 권한을 확인해 주세요.", 5200);
+            showToast("글은 저장했습니다. 일부 이미지 파일은 올리지 못했습니다. 토큰 권한을 확인해 주세요.", 5200);
           } else if (synced) {
             closeAdmin({ force: true });
             showToast("저장했습니다. PC와 휴대폰에 함께 반영됩니다.", 4200);
@@ -1475,6 +1858,7 @@
         if (!ok) return;
         memory.site = null;
         memory.content = null;
+        pendingBannerImages = {};
         fillAdminForm();
         pendingLogoImage = defaults().site.logo || "img/logo-custom.png";
         const previewNode = $("#logoPreview");

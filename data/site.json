@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updatedAt": 1796567578903,
+  "updatedAt": 1796568090096,
   "site": {
     "name": "대치베스트어학원",
     "phone": "02-556-3510",
@@ -166,18 +166,6 @@
           "secondaryLabel": "부서별 프로그램 보기",
           "secondaryHref": "#programs",
           "image": "img/about.jpg"
-        },
-        {
-          "id": "banner-2",
-          "kicker": "초등부",
-          "title": "읽고 쓰는 힘을\n먼저 만듭니다",
-          "lead": "영어를 외우는 과목이 되기 전에, 리딩·어휘·기초 문법·영작으로 중등 내신까지 이어지는 기초를 만듭니다.",
-          "buttonLabel": "초등부 자세히 보기",
-          "buttonMode": "link",
-          "buttonHref": "elementary.html",
-          "secondaryLabel": "",
-          "secondaryHref": "",
-          "image": "img/elementary.jpg"
         }
       ],
       "aboutLead": "\"열심히 했는데 점수가 안 나온다\"는 말이 나오지 않도록, 수업·암기·시험·피드백을 하나의 흐름으로 묶었습니다.",
@@ -400,5 +388,5 @@
       "a6": "병행 가능 여부는 학생 일정과 내신 기간을 보고 상담에서 안내합니다. 일괄 규정을 이 페이지에 단정하지 않습니다."
     }
   },
-  "syncToken": "v1.G4lH9xwUdqetHFt6E6KBeh5Y9hWAniUfMmushaDvLdpCEkm8F34dYCmEMG+LU0ktvzMDQPtimFHa0qNrJ2o4ZdN83kWoL/ft9QySZWMRRMugB5lK"
+  "syncToken": "v1.XQtFDr2UBJ9qsN64sDHT5qO3FnsB64qzSishU50JSLfz3RLux6+znged57KUuVvqYNv5TWF7fidD3Iu6MiKwTL4/XC0Vei8b26blZ/2Tttjq5uIG"
 }

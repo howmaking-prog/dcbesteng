@@ -167,6 +167,17 @@
     window.CONTENT.home.hero.title = banners[0].title;
     window.CONTENT.home.hero.lead = banners[0].lead;
 
+    // 배너가 1장이면 화살표·점·자동 슬라이드를 끈다.
+    const isSingle = banners.length < 2;
+    const ui = root.querySelector(".banner-ui");
+    root.classList.toggle("banner--single", isSingle);
+    if (ui) {
+      ui.hidden = isSingle;
+      ui.setAttribute("aria-hidden", isSingle ? "true" : "false");
+    }
+    if (isSingle) root.removeAttribute("aria-roledescription");
+    else root.setAttribute("aria-roledescription", "carousel");
+
     viewport.innerHTML = banners.map((banner, index) => {
       const titleTag = index === 0 ? "h1" : "p";
       const titleClass = index === 0 ? "" : ' class="banner-title"';
@@ -196,7 +207,9 @@
       `;
     }).join("");
 
-    dotsWrap.innerHTML = banners.map((_, index) => `
+    dotsWrap.innerHTML = isSingle
+      ? ""
+      : banners.map((_, index) => `
       <button class="${index === 0 ? "is-active" : ""}" type="button" data-banner-dot aria-label="${index + 1}번 배너" aria-selected="${index === 0 ? "true" : "false"}"></button>
     `).join("");
 
@@ -224,31 +237,35 @@
 
     const startBanner = () => {
       clearInterval(timer);
-      if (reducedMotion || slides.length < 2) return;
+      // 1장이거나 모션 감소 설정이면 자동 넘김을 쓰지 않는다.
+      if (reducedMotion || isSingle || slides.length < 2) return;
       timer = setInterval(() => showBanner(index + 1), 5500);
     };
 
     const moveBanner = (step) => {
+      if (isSingle) return;
       showBanner(index + step);
       startBanner();
     };
 
     const prev = root.querySelector("[data-banner-prev]");
     const next = root.querySelector("[data-banner-next]");
-    if (prev) prev.addEventListener("click", () => moveBanner(-1), { signal });
-    if (next) next.addEventListener("click", () => moveBanner(1), { signal });
-    dots.forEach((dot, dotIndex) => {
-      dot.addEventListener("click", () => {
-        showBanner(dotIndex);
-        startBanner();
+    if (!isSingle) {
+      if (prev) prev.addEventListener("click", () => moveBanner(-1), { signal });
+      if (next) next.addEventListener("click", () => moveBanner(1), { signal });
+      dots.forEach((dot, dotIndex) => {
+        dot.addEventListener("click", () => {
+          showBanner(dotIndex);
+          startBanner();
+        }, { signal });
+      });
+      root.addEventListener("mouseenter", () => clearInterval(timer), { signal });
+      root.addEventListener("mouseleave", startBanner, { signal });
+      root.addEventListener("focusin", () => clearInterval(timer), { signal });
+      root.addEventListener("focusout", (event) => {
+        if (!root.contains(event.relatedTarget)) startBanner();
       }, { signal });
-    });
-    root.addEventListener("mouseenter", () => clearInterval(timer), { signal });
-    root.addEventListener("mouseleave", startBanner, { signal });
-    root.addEventListener("focusin", () => clearInterval(timer), { signal });
-    root.addEventListener("focusout", (event) => {
-      if (!root.contains(event.relatedTarget)) startBanner();
-    }, { signal });
+    }
     showBanner(0);
     startBanner();
   };
@@ -443,7 +460,7 @@
 
   // 홈 화면에 저장한 앱이 온라인이면 최신 파일을 받고, 갱신되면 한 번 다시 연다.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=50").then((registration) => {
+    navigator.serviceWorker.register("sw.js?v=51").then((registration) => {
       registration.update();
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;

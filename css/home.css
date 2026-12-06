@@ -81,6 +81,12 @@
   gap: 14px;
 }
 
+/* 배너 1장일 때는 이전/다음·인디케이터를 숨긴다. */
+.banner--single .banner-ui,
+.banner-ui[hidden] {
+  display: none;
+}
+
 .banner-arrow,
 .banner-dots button {
   border: 0;
